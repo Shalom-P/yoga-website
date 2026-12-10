@@ -218,7 +218,7 @@ export default function PrivateVsGroupGuidePage() {
         items={[
           { href: "/guides/what-private-online-yoga-costs", label: "What private online yoga costs", note: "Published prices in India, the UAE, the US and the UK, with sources." },
           { href: "/doctor-led-yoga-therapy", label: "Doctor-led yoga therapy", note: "What a BNYS or MD in yoga actually means." },
-          { href: "/pricing", label: "Session packs and prices", note: "One session or a pack. No subscription." },
+          { href: "/pricing", label: "Session prices", note: "Choose your sessions a month and pay once. No subscription." },
         ]}
       />
 

@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
-import { Check, X, Loader2, Tag, AlertCircle } from "lucide-react";
+import { Check, X, Loader2, Tag, AlertCircle, Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -20,6 +20,18 @@ import { BankTransferDialog } from "@/components/shared/BankTransferDialog";
 import { toast } from "sonner";
 import type { PlanWithFeatures } from "@/lib/data/landing";
 import { promoCodeForCheckout, type PromoPreviewResult } from "@/lib/billing/promoPreview";
+import {
+  buildTierMatrix,
+  defaultTier,
+  findTier,
+  nearestTier,
+  savingPercent,
+  sessionOptions,
+} from "@/lib/pricing/tiers";
+
+function payForLabel(months: number): string {
+  return months === 1 ? "Pay for 1 month" : `Pay for ${months} months`;
+}
 
 /**
  * Wait for a pause in typing before asking the server to price a code. Every
@@ -174,6 +186,49 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
   // the same GeoIP-first resolution that will decide what the customer is charged.
   const displayCurrency: Currency = preview?.currency ?? gridCurrency;
 
+  // The selector: "N private sessions a month, paid for 1 or 3 months". Each
+  // position is an ordinary one-time pack (see lib/pricing/tiers.ts); plans that
+  // are not part of it fall through to the plain pack cards below.
+  const matrix = useMemo(() => buildTierMatrix(plans), [plans]);
+  const openingTier = defaultTier(matrix.tiers);
+  const [choice, setChoice] = useState<{ perMonth: number; months: number } | null>(null);
+  // Derived, so a choice that stops existing after a revalidation (an admin hid
+  // the plan) falls back to the opening option instead of an empty card.
+  const selected =
+    (choice && findTier(matrix.tiers, choice.perMonth, choice.months)) ?? openingTier;
+  const stepOptions = selected ? sessionOptions(matrix.tiers, selected.months) : [];
+  const stepIndex = selected ? stepOptions.indexOf(selected.perMonth) : -1;
+
+  function stepSessions(direction: 1 | -1) {
+    const next = stepOptions[stepIndex + direction];
+    if (selected && next !== undefined) setChoice({ perMonth: next, months: selected.months });
+  }
+
+  function switchMonths(months: number) {
+    if (!selected) return;
+    const next = nearestTier(matrix.tiers, selected.perMonth, months);
+    if (next) setChoice({ perMonth: next.perMonth, months: next.months });
+  }
+
+  /** "Save 5%" for a longer billing length, at the session count it would show. */
+  function savingFor(months: number): number | null {
+    if (!selected) return null;
+    const tier = nearestTier(matrix.tiers, selected.perMonth, months);
+    const oneMonth = tier ? findTier(matrix.tiers, tier.perMonth, 1) : null;
+    if (!tier || !oneMonth) return null;
+    return savingPercent(planAmount(tier.plan), months, planAmount(oneMonth.plan));
+  }
+
+  // Server-priced line for the selected option, if a code is currently applied.
+  const selectedLine = selected
+    ? (preview?.plans.find((pp) => pp.slug === selected.plan.slug) ?? null)
+    : null;
+  const selectedList = selected
+    ? (selectedLine?.originalAmountCents ?? planAmount(selected.plan))
+    : 0;
+  const selectedDiscount = selectedLine?.eligible ? selectedLine : null;
+  const selectedTotal = selectedDiscount?.finalAmountCents ?? selectedList;
+
 
   async function startBuy(planSlug: string) {
     setPending(planSlug);
@@ -234,14 +289,14 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
             (showHeader && (
               <>
                 <div className="mb-4 text-[13px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                  Session packs
+                  Private sessions
                 </div>
                 <h2 className="mx-auto max-w-2xl text-[clamp(2.2rem,4.6vw,3.8rem)] font-medium leading-[1.06] tracking-[-0.015em] text-balance">
-                  Pay as you go. No lock-ins.
+                  Choose your pace. No lock-ins.
                 </h2>
                 <p className="mx-auto mt-4 max-w-[32rem] text-[17px] text-muted-foreground">
-                  Buy a one-time pack of 1:1 sessions, no subscription, and your sessions never
-                  expire.
+                  Pick how many 1:1 sessions you want each month and pay once, for one month
+                  or three. No subscription, and your sessions never expire.
                 </p>
               </>
             ))}
@@ -293,20 +348,182 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
               ) : promoNeedsSignIn ? (
                 <>Sign in to apply this code. We&apos;ll keep it for checkout.</>
               ) : (
-                <>Have a code? Enter it before choosing a pack.</>
+                <>Have a code? Enter it before you buy.</>
               )}
             </p>
           </div>
         </motion.div>
 
+        {selected && (
+          <div className="mx-auto max-w-[560px]">
+            {matrix.monthOptions.length > 1 && (
+              <div
+                role="radiogroup"
+                aria-label="How many months to pay for"
+                className="mx-auto mb-6 grid w-full auto-cols-fr grid-flow-col gap-1 border border-foreground/12 bg-foreground/[0.05] p-1 sm:w-fit"
+              >
+                {matrix.monthOptions.map((m) => {
+                  const active = m === selected.months;
+                  const saving = savingFor(m);
+                  return (
+                    <button
+                      key={m}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => switchMonths(m)}
+                      className={cn(
+                        "flex flex-col items-center justify-center gap-1 px-3 py-2.5 text-sm font-medium transition-colors sm:flex-row sm:gap-2 sm:px-4",
+                        active
+                          ? "bg-accent text-accent-foreground"
+                          : "text-muted-foreground hover:text-foreground",
+                      )}
+                    >
+                      {payForLabel(m)}
+                      {saving !== null && (
+                        <span
+                          className={cn(
+                            "px-1.5 py-0.5 text-[11px] font-semibold",
+                            active ? "bg-accent-foreground/15" : "bg-accent/15 text-accent",
+                          )}
+                        >
+                          Save {saving}%
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="myc-glass px-6 py-9 text-center sm:px-[38px]">
+              <div className="flex items-center justify-center gap-4">
+                <button
+                  type="button"
+                  aria-label="Fewer sessions a month"
+                  disabled={stepIndex <= 0}
+                  onClick={() => stepSessions(-1)}
+                  className="flex size-10 shrink-0 items-center justify-center border border-foreground/18 bg-foreground/[0.07] text-foreground transition-colors hover:bg-foreground/12 disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  <Minus className="size-4" />
+                </button>
+                <h3
+                  aria-live="polite"
+                  className="min-w-[11ch] font-[family-name:var(--font-cormorant)] text-[clamp(1.6rem,5.4vw,2.1rem)] font-semibold leading-[1.1]"
+                >
+                  {selected.perMonth} Private Sessions
+                </h3>
+                <button
+                  type="button"
+                  aria-label="More sessions a month"
+                  disabled={stepIndex === -1 || stepIndex >= stepOptions.length - 1}
+                  onClick={() => stepSessions(1)}
+                  className="flex size-10 shrink-0 items-center justify-center border border-foreground/18 bg-foreground/[0.07] text-foreground transition-colors hover:bg-foreground/12 disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  <Plus className="size-4" />
+                </button>
+              </div>
+              <div className="mt-1.5 text-[15px] text-muted-foreground">a month</div>
+
+              <div className="mt-7 flex flex-wrap items-baseline justify-center gap-x-2.5 gap-y-1">
+                <div
+                  className={cn(
+                    "font-[family-name:var(--font-cormorant)] text-[64px] font-medium leading-none tracking-[-0.02em]",
+                    selectedDiscount && "text-accent",
+                  )}
+                >
+                  {selectedDiscount && <span className="sr-only">New price </span>}
+                  {formatMoney(Math.round(selectedTotal / selected.months), displayCurrency)}
+                </div>
+                <div className="text-lg text-muted-foreground">/mo</div>
+                {selectedDiscount && (
+                  <div className="text-lg text-muted-foreground line-through">
+                    <span className="sr-only">was </span>
+                    {formatMoney(Math.round(selectedList / selected.months), displayCurrency)}
+                  </div>
+                )}
+              </div>
+              {selectedDiscount && (
+                <div className="mt-2.5 inline-flex items-center gap-1.5 bg-accent/15 px-2.5 py-1 text-xs font-medium text-accent">
+                  <Tag className="size-3" />
+                  You save {formatMoney(selectedDiscount.discountAmountCents, displayCurrency)}
+                </div>
+              )}
+
+              <p className="mt-4 text-[15px]">
+                One payment of{" "}
+                <span className="font-semibold">{formatMoney(selectedTotal, displayCurrency)}</span>{" "}
+                for {selected.plan.session_credits} sessions
+                {selected.months > 1 && `, ${selected.months} months of practice`}.
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {formatMoney(
+                  Math.round(selectedTotal / selected.plan.session_credits),
+                  displayCurrency,
+                )}{" "}
+                per 60-minute session
+              </p>
+              {selectedLine && !selectedLine.eligible && (
+                <p className="mt-2 text-xs text-muted-foreground">
+                  {selectedLine.reason === "amount_below_minimum"
+                    ? `${preview?.code} can't be applied to this choice.`
+                    : `${preview?.code} doesn't apply to this choice.`}{" "}
+                  Full price applies.
+                </p>
+              )}
+
+              <Button
+                size="lg"
+                variant="ghost"
+                className="mt-7 h-auto w-full bg-accent py-4 text-[15px] font-semibold text-accent-foreground hover:bg-[var(--myc-accent-hover)] hover:text-accent-foreground"
+                disabled={pending !== null}
+                onClick={() => startBuy(selected.plan.slug)}
+              >
+                {pending === selected.plan.slug ? (
+                  <>
+                    <Loader2 className="mr-1 size-4 animate-spin" />
+                    Starting checkout…
+                  </>
+                ) : (
+                  `Buy ${selected.plan.session_credits} sessions for ${formatMoney(selectedTotal, displayCurrency)}`
+                )}
+              </Button>
+              <p className="mt-3 text-xs text-muted-foreground">
+                One-time payment. Nothing renews, and the monthly pace is yours to set.
+              </p>
+
+              {(selected.plan.features?.length ?? 0) > 0 && (
+                <ul className="mt-7 flex flex-col gap-[11px] border-t border-foreground/10 pt-6 text-left">
+                  {selected.plan.features.map((f) => (
+                    <li key={f.id} className="flex gap-2.5 text-[15px]">
+                      {f.is_included ? (
+                        <Check className="mt-0.5 size-4 shrink-0 text-accent" />
+                      ) : (
+                        <X className="mt-0.5 size-4 shrink-0 text-muted-foreground/60" />
+                      )}
+                      <span className={cn(!f.is_included && "text-muted-foreground/70 line-through")}>
+                        {f.feature_text}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        )}
+
+        {matrix.others.length > 0 && (
         <motion.div
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1 } } }}
-          className="mx-auto grid max-w-[1080px] items-stretch gap-5 [grid-template-columns:repeat(auto-fit,minmax(280px,1fr))]"
+          className={cn(
+            "mx-auto grid max-w-[1080px] items-stretch gap-5 [grid-template-columns:repeat(auto-fit,minmax(280px,1fr))]",
+            selected && "mt-12",
+          )}
         >
-          {plans.map((p) => {
+          {matrix.others.map((p) => {
             // Server-priced line for this pack, if a code is currently applied.
             const line = preview?.plans.find((pp) => pp.slug === p.slug) ?? null;
             const listPrice = line?.originalAmountCents ?? planAmount(p);
@@ -412,6 +629,7 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
             );
           })}
         </motion.div>
+        )}
 
         <p className="mx-auto mt-9 max-w-[44rem] text-center text-sm text-muted-foreground">
           Prices shown in {displayCurrency}. One-time payment, no subscription. Book from

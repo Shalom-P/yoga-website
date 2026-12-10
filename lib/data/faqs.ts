@@ -43,7 +43,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "How does paying work: is there a subscription?",
-    a: "No subscription. You buy a one-time pack of 1:1 sessions (1, 5 or 10). Each booking uses one of them, and your prepaid sessions never expire.",
+    a: "No subscription. You choose how many 1:1 sessions you want a month and pay once, for one month or three. Nothing renews, each booking uses one session, and your prepaid sessions never expire.",
   },
   {
     q: "Can I cancel a booked session?",
@@ -104,7 +104,7 @@ export function homeFaqs({ priceFrom }: { priceFrom: string | null }): Faq[] {
     },
     {
       q: "How much does it cost, and is there a subscription?",
-      a: `No subscription. You buy a one-time pack of one, five or ten live sessions${priceFrom ? `, from ${priceFrom} a session in India` : ""}, and prepaid sessions never expire.`,
+      a: `No subscription. You choose how many live sessions you want a month and pay once, for one month or three${priceFrom ? `, from ${priceFrom} a session in India` : ""}. Nothing renews, and prepaid sessions never expire.`,
       links: [{ href: "/guides/what-private-online-yoga-costs", label: "What a private online yoga class costs" }],
     },
     {

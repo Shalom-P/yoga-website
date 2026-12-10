@@ -138,7 +138,7 @@ export default async function CostGuidePage() {
     ? [
         {
           q: "How much does a private online yoga class cost per hour in India?",
-          a: `Teachers on tutoring marketplaces in India listed ₹600 to ₹1,500 an hour for online yoga when we checked in October 2026 (Superprof India). With us, a live 60-minute one-to-one session costs ${inrRange} in rupees, depending on whether you buy one session or a pack of five or ten. There is no subscription or monthly fee, and prepaid sessions never expire.`,
+          a: `Teachers on tutoring marketplaces in India listed ₹600 to ₹1,500 an hour for online yoga when we checked in October 2026 (Superprof India). With us, a live 60-minute one-to-one session costs ${inrRange} in rupees, depending on how many sessions a month you choose and whether you pay for one month or three. There is no subscription and nothing renews, and prepaid sessions never expire.`,
         },
         ...FAQS,
       ]
@@ -337,7 +337,7 @@ export default async function CostGuidePage() {
           {
             href: "/pricing",
             label: "Session packs and prices",
-            note: "Buy a single session or a pack. No subscription.",
+            note: "Choose your sessions a month and pay once. No subscription.",
           },
           {
             href: "/private-online-yoga-classes",

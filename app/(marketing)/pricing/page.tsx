@@ -13,9 +13,9 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.myyogaclasses.fit"
 
 export const revalidate = 60;
 export const metadata = {
-  title: "Online 1:1 Yoga Prices and Session Packs",
+  title: "Online 1:1 Yoga Prices: Private Sessions by the Month",
   description:
-    "One-time packs of live 1:1 yoga sessions with yoga and naturopathy doctors in India. No subscription, no monthly fee, and your sessions never expire.",
+    "Choose how many live 1:1 yoga sessions you want a month with yoga and naturopathy doctors in India, and pay once for one month or three. No subscription, and your sessions never expire.",
   alternates: { canonical: "/pricing" },
 };
 
@@ -37,7 +37,7 @@ export default async function PricingPage() {
       <PageHeader
         eyebrow="Pricing"
         title={<>1:1 online yoga prices. <em>Pay only when you&apos;re ready.</em></>}
-        subhead="Buy a one-time pack of 1:1 sessions, no subscription, and your sessions never expire."
+        subhead="Pick how many 1:1 sessions you want each month and pay once, for one month or three. No subscription, and your sessions never expire."
       />
       <PricingTeaser plans={plans} showHeader={false} />
       {/* Server-rendered, so every currency the Product JSON-LD above offers is
@@ -45,7 +45,7 @@ export default async function PricingPage() {
       <PackPriceTable plans={plans} />
       {/* Body links (not footer) to the pages that explain the price. */}
       <RelatedLinks
-        title="Before you choose a pack."
+        title="Before you choose."
         items={[
           {
             href: "/guides/what-private-online-yoga-costs",

@@ -201,71 +201,91 @@ const MOCK_CATEGORIES: ClassCategory[] = [
   },
 ];
 
-// Session-credit packs (one-time) — mirrors supabase/migrations/0020 + 0022 + seed.sql.
-// A pack = per-currency prices (AED/INR) + N session-credits; the free 1:1 trial
-// never spends credits. TODO(pricing): placeholder amounts — confirm with business.
-const MOCK_PLANS: PlanWithFeatures[] = [
-  {
-    id: "p1", slug: "pack-1", name: "1-Session Pack",
-    description: "A single personalised 1:1 session, perfect for a one-off or a top-up.",
-    price_base_cents: 135000, billing_interval: "one_time", session_credits: 1,
-    paypal_plan_id: null, included_sessions_per_month: null,
-    included_session_types: [],
-    is_active: true, is_featured: false, sort_order: 0,
-    created_at: "", updated_at: "",
-    prices: [
-      { id: "pp1-inr", plan_id: "p1", currency: "INR", amount_cents: 135000, created_at: "", updated_at: "" },
-      { id: "pp1-aed", plan_id: "p1", currency: "AED", amount_cents: 5900,   created_at: "", updated_at: "" },
-    ],
-    features: [
-      { id: "f1a", plan_id: "p1", feature_text: "1 personalised 1:1 session",     is_included: true, sort_order: 1 },
-      { id: "f1b", plan_id: "p1", feature_text: "Book any teacher, any style",     is_included: true, sort_order: 2 },
-      { id: "f1c", plan_id: "p1", feature_text: "60-min session online",           is_included: true, sort_order: 3 },
-      { id: "f1d", plan_id: "p1", feature_text: "Session never expires",            is_included: true, sort_order: 4 },
-      { id: "f1e", plan_id: "p1", feature_text: "Cancel before the session, session returned", is_included: true, sort_order: 5 },
-    ],
-  },
-  {
-    id: "p5", slug: "pack-5", name: "5-Session Pack",
-    description: "Five personalised 1:1 sessions, your flexible way in.",
-    price_base_cents: 1000000, billing_interval: "one_time", session_credits: 5,
-    paypal_plan_id: null, included_sessions_per_month: null,
-    included_session_types: [],
-    is_active: true, is_featured: false, sort_order: 1,
-    created_at: "", updated_at: "",
-    prices: [
-      { id: "pp5-inr", plan_id: "p5", currency: "INR", amount_cents: 1000000, created_at: "", updated_at: "" },
-      { id: "pp5-aed", plan_id: "p5", currency: "AED", amount_cents: 27500,   created_at: "", updated_at: "" },
-    ],
-    features: [
-      { id: "f1", plan_id: "p5", feature_text: "5 personalised 1:1 sessions",     is_included: true, sort_order: 1 },
-      { id: "f2", plan_id: "p5", feature_text: "Book any teacher, any style",     is_included: true, sort_order: 2 },
-      { id: "f3", plan_id: "p5", feature_text: "60-min sessions online",          is_included: true, sort_order: 3 },
-      { id: "f4", plan_id: "p5", feature_text: "Sessions never expire",            is_included: true, sort_order: 4 },
-      { id: "f5", plan_id: "p5", feature_text: "Cancel before the session, session returned", is_included: true, sort_order: 5 },
-    ],
-  },
-  {
-    id: "p10", slug: "pack-10", name: "10-Session Pack",
-    description: "Ten personalised 1:1 sessions, our best price per session.",
-    price_base_cents: 1900000, billing_interval: "one_time", session_credits: 10,
-    paypal_plan_id: null, included_sessions_per_month: null,
-    included_session_types: [],
-    is_active: true, is_featured: true, sort_order: 2,
-    created_at: "", updated_at: "",
-    prices: [
-      { id: "pp10-inr", plan_id: "p10", currency: "INR", amount_cents: 1900000, created_at: "", updated_at: "" },
-      { id: "pp10-aed", plan_id: "p10", currency: "AED", amount_cents: 49900,   created_at: "", updated_at: "" },
-    ],
-    features: [
-      { id: "f6",  plan_id: "p10", feature_text: "10 personalised 1:1 sessions",   is_included: true, sort_order: 1 },
-      { id: "f7",  plan_id: "p10", feature_text: "Book any teacher, any style",    is_included: true, sort_order: 2 },
-      { id: "f8",  plan_id: "p10", feature_text: "Lowest price per session",       is_included: true, sort_order: 3 },
-      { id: "f9",  plan_id: "p10", feature_text: "Sessions never expire",           is_included: true, sort_order: 4 },
-      { id: "f10", plan_id: "p10", feature_text: "Cancel before the session, session returned", is_included: true, sort_order: 5 },
-    ],
-  },
+// Private-session plans — mirrors supabase/migrations/0052. Each selector option
+// ("N sessions a month, paid for 1 or 3 months") is an ordinary one-time pack:
+// included_sessions_per_month is the stepper number and session_credits is what
+// the single payment grants (see lib/pricing/tiers.ts). The free 1:1 trial never
+// spends credits. Amounts are minor units: [per month, INR, AED, USD, GBP, EUR].
+const MOCK_TIER_PRICES: Record<1 | 3, [number, number, number, number, number, number][]> = {
+  1: [
+    [4, 584000, 23100, 6300, 4800, 5800],
+    [8, 959000, 38000, 10400, 7900, 9500],
+    [12, 1383000, 54800, 14900, 11400, 13700],
+    [16, 1730000, 68600, 18700, 14300, 17200],
+    [20, 2077000, 82400, 22400, 17200, 20600],
+    [24, 2460000, 97500, 26600, 20400, 24400],
+    [28, 2842000, 112700, 30700, 23500, 28200],
+  ],
+  3: [
+    [4, 1668000, 66100, 18000, 13800, 16500],
+    [8, 2731000, 108200, 29500, 22600, 27100],
+    [12, 3940000, 156200, 42500, 32600, 39100],
+    [16, 4940000, 195800, 53300, 40900, 49000],
+    [20, 5920000, 234700, 63900, 49000, 58700],
+    [24, 7004000, 277600, 75600, 58000, 69500],
+    [28, 8108000, 321400, 87500, 67100, 80400],
+  ],
+};
+
+const MOCK_PLAN_FEATURES = [
+  "Live 60-minute 1:1 sessions",
+  "Book any teacher, any style",
+  "Sessions never expire",
+  "Cancel before the session, session returned",
+  "One payment, nothing renews",
 ];
+
+const MOCK_PLANS: PlanWithFeatures[] = ([1, 3] as const).flatMap((months) =>
+  MOCK_TIER_PRICES[months].map(([perMonth, inr, aed, usd, gbp, eur], i) => {
+    const id = `p${perMonth}x${months}`;
+    return {
+      id,
+      slug: `private-${perMonth}-${months === 1 ? "monthly" : "quarterly"}`,
+      name:
+        months === 1
+          ? `${perMonth} Private Sessions, 1 Month`
+          : `${perMonth} Private Sessions a Month, 3 Months`,
+      description:
+        months === 1
+          ? `${perMonth} private 1:1 sessions, a month of practice.`
+          : `${perMonth * months} private 1:1 sessions: ${perMonth} a month for 3 months.`,
+      price_base_cents: inr,
+      billing_interval: "one_time" as const,
+      session_credits: perMonth * months,
+      paypal_plan_id: null,
+      included_sessions_per_month: perMonth,
+      included_session_types: [],
+      is_active: true,
+      is_featured: perMonth === 8 && months === 3,
+      sort_order: months * 10 + i,
+      created_at: "",
+      updated_at: "",
+      prices: (
+        [
+          ["INR", inr],
+          ["AED", aed],
+          ["USD", usd],
+          ["GBP", gbp],
+          ["EUR", eur],
+        ] as const
+      ).map(([currency, amount_cents]) => ({
+        id: `${id}-${currency}`,
+        plan_id: id,
+        currency,
+        amount_cents,
+        created_at: "",
+        updated_at: "",
+      })),
+      features: MOCK_PLAN_FEATURES.map((feature_text, f) => ({
+        id: `${id}-f${f}`,
+        plan_id: id,
+        feature_text,
+        is_included: true,
+        sort_order: f + 1,
+      })),
+    };
+  }),
+);
 
 // Zero-ENV placeholder testimonials. These are invented and must NEVER render
 // against a real database: they are reachable only from the

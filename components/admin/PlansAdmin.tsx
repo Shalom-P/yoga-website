@@ -306,7 +306,9 @@ export function PlansAdmin({ plans }: { plans: PlanWithFeatures[] }) {
               ))}
               <span className="text-sm text-muted-foreground">
                 {p.billing_interval === "one_time"
-                  ? ` · ${p.session_credits} credit${p.session_credits === 1 ? "" : "s"}`
+                  ? ` · ${p.session_credits} credit${p.session_credits === 1 ? "" : "s"}${
+                      p.included_sessions_per_month ? ` (${p.included_sessions_per_month}/mo)` : ""
+                    }`
                   : `/${p.billing_interval}`}
               </span>
             </div>
@@ -480,16 +482,16 @@ export function PlansAdmin({ plans }: { plans: PlanWithFeatures[] }) {
             <div>
               <LabelWithHint
                 htmlFor="sessions"
-                hint="Cap on bookings the plan allows per month. Leave blank for unlimited (e.g. group-class plans)."
+                hint="The number on the pricing page's stepper (4, 8, 12 ...). Months paid for = session credits divided by this, so 24 credits at 8 a month is the 3-month option. Leave blank for a plain pack, shown as its own card."
               >
-                Included sessions / month
+                Sessions a month (pricing selector)
               </LabelWithHint>
               <Input
                 id="sessions"
                 type="number"
                 min={0}
                 value={draft.included_sessions_per_month ?? ""}
-                placeholder="Leave blank for unlimited"
+                placeholder="Blank = plain pack"
                 onChange={(e) =>
                   setDraft({
                     ...draft,
