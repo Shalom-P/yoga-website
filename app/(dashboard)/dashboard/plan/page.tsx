@@ -180,7 +180,7 @@ export default async function PlanPage({
                   {balance > 0 ? "Top up anytime." : "Ready for your next 1:1?"}
                 </h2>
                 <p className="mx-auto mt-2 max-w-[32rem] text-[15px] text-muted-foreground">
-                  Choose a pack of prepaid 1:1 sessions. One-time payment, no subscription,
+                  Choose how many prepaid 1:1 sessions you want a month. One-time payment, no subscription,
                   and your sessions never expire.
                 </p>
               </>

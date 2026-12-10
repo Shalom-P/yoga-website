@@ -68,7 +68,7 @@ export function PackPriceTable({
           id="pack-price-table-heading"
           className="text-2xl font-medium tracking-[-0.015em] md:text-3xl"
         >
-          Every pack, in every currency we price.
+          Every option, in every currency we price.
         </h2>
         <p className="mt-3 max-w-[44rem] text-sm text-muted-foreground text-pretty">
           You are charged in the currency for where you are, resolved at checkout. One
@@ -79,7 +79,7 @@ export function PackPriceTable({
             <thead>
               <tr className="border-b border-border text-left text-xs uppercase tracking-[0.12em] text-muted-foreground">
                 <th scope="col" className="py-3 pr-4 font-medium">
-                  Pack
+                  Sessions
                 </th>
                 {currencies.map((c) => (
                   <th key={c} scope="col" className="py-3 pr-4 font-medium">

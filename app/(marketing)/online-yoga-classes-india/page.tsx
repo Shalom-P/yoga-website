@@ -35,7 +35,7 @@ const STATIC_FAQS: Faq[] = [
   },
   {
     q: "Do I need a monthly subscription?",
-    a: "No. You buy a one-time pack of one, five or ten sessions, paid in rupees. There is no monthly fee, nothing renews, and prepaid sessions never expire.",
+    a: "No. You choose how many sessions you want a month and pay once in rupees, for one month or three. Nothing renews, and prepaid sessions never expire.",
   },
   {
     q: "Who are the teachers?",
@@ -114,7 +114,7 @@ export default async function IndiaPage() {
       ? [
           {
             q: "How much does a private online yoga class cost in India?",
-            a: `A live 60-minute one-to-one session costs ${inrRange}, depending on whether you buy a single session or a pack of five or ten. Prices are in rupees with no subscription.`,
+            a: `A live 60-minute one-to-one session costs ${inrRange}, depending on how many sessions a month you choose and whether you pay for one month or three. Prices are in rupees with no subscription.`,
           },
         ]
       : []),
@@ -168,8 +168,8 @@ export default async function IndiaPage() {
             </p>
             <p>
               You choose your teacher, book a time that suits you between {MORNING} or{" "}
-              {EVENING} IST, and join from home on a laptop, tablet or phone. You pay once for a
-              single session or a pack of five or ten, in rupees. Nothing renews and prepaid
+              {EVENING} IST, and join from home on a laptop, tablet or phone. You pay once, in rupees, for
+              the number of sessions you want a month. Nothing renews and prepaid
               sessions never expire.{" "}
               <Link href="/private-online-yoga-classes" className="underline underline-offset-4 hover:text-foreground">
                 How a private online session works

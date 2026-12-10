@@ -115,8 +115,8 @@ export default async function UaePage() {
               after dinner is always available.
             </p>
             <p>
-              Sessions are 60 minutes over video. You choose the teacher, keep them, and book a
-              single session or a pack in dirhams.{" "}
+              Sessions are 60 minutes over video. You choose the teacher, keep them, and pay
+              once in dirhams for the sessions you want each month.{" "}
               <Link href="/private-online-yoga-classes" className="underline underline-offset-4 hover:text-foreground">
                 How a private online session works
               </Link>

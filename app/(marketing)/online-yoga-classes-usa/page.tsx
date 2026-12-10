@@ -167,7 +167,7 @@ export default async function UsaPage() {
             </p>
             <p>
               Sessions are 60 minutes over video, just you and your teacher. You choose the
-              teacher, keep them, and book one session at a time or a pack. Every time on the
+              teacher, keep them, and pay once for the sessions you want each month. Every time on the
               site is shown in your own time zone.{" "}
               <Link href="/private-online-yoga-classes" className="underline underline-offset-4 hover:text-foreground">
                 How a private online session works

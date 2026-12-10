@@ -62,7 +62,8 @@ export async function GET() {
 
 ## Prices
 
-One-time packs, no subscription, no monthly fee, sessions never expire.
+Priced by how many private sessions a month you choose, paid once for one month
+or three. One-time payments, no subscription, nothing renews, sessions never expire.
 Charged in the currency for the visitor's region; regions without their own
 price are charged in INR.
 

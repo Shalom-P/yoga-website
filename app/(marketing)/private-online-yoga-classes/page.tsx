@@ -18,7 +18,7 @@ export const revalidate = 300;
 export const metadata = {
   title: "Private Online Yoga Classes, Live 1:1",
   description:
-    "Private online yoga classes, live and one-to-one with a yoga and naturopathy doctor from India. Personalised, 60 minutes, in your local time. One session or a pack.",
+    "Private online yoga classes, live and one-to-one with a yoga and naturopathy doctor from India. Personalised, 60 minutes, in your local time. Pay once, no subscription.",
   alternates: { canonical: "/private-online-yoga-classes" },
 };
 
@@ -49,7 +49,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "What does it cost?",
-    a: "You buy a one-time pack of one, five or ten sessions. There is no subscription and prepaid sessions never expire. Prices are shown in your currency at checkout; the full table is on the pricing page.",
+    a: "You choose how many sessions you want a month and pay once, for one month or three. There is no subscription and prepaid sessions never expire. Prices are shown in your currency at checkout; the full table is on the pricing page.",
   },
   {
     q: "What if I have a medical condition?",
@@ -78,7 +78,7 @@ const DIFFERENCES = [
 
 const STEPS = [
   { title: "Choose a teacher", body: "Read their profile, their training, and what they work with. Pick the one whose focus matches yours." },
-  { title: "Pick a time in your time zone", body: "Every slot is shown in your local time. Book a single session to start, or a pack if you already know you want a routine." },
+  { title: "Pick a time in your time zone", body: "Every slot is shown in your local time. Choose how many sessions a month suits your routine and book them one at a time." },
   { title: "Meet live, one-to-one", body: "Open the join link at your time. Sixty minutes, just you and your teacher, built around what you need that day." },
 ];
 
