@@ -46,16 +46,19 @@ describe("offersJsonLd", () => {
     expect(offersJsonLd([plan("pack-5", 5, [], true), plan("pack-1", 1, [["INR", 1]], false)], URL)).toBeNull();
   });
 
-  it("uses a single Offer when one currency is priced and an AggregateOffer otherwise", () => {
+  it("lists one Offer per currency and never an AggregateOffer", () => {
     const [single, multi] = offersJsonLd(
       [plan("pack-1", 1, [["INR", 149900]]), plan("pack-5", 5, [["INR", 699900], ["USD", 7900]])],
       URL,
     )!;
     expect((single.offers as { "@type": string })["@type"]).toBe("Offer");
-    const agg = multi.offers as { "@type": string; offerCount: number; priceCurrency?: string };
-    expect(agg["@type"]).toBe("AggregateOffer");
-    expect(agg.offerCount).toBe(2);
-    expect(agg.priceCurrency).toBeUndefined();
+    const list = multi.offers as Array<{ "@type": string; price: string; priceCurrency: string }>;
+    expect(Array.isArray(list)).toBe(true);
+    expect(list.map((o) => [o["@type"], o.priceCurrency, o.price])).toEqual([
+      ["Offer", "INR", "6999.00"],
+      ["Offer", "USD", "79.00"],
+    ]);
+    expect(JSON.stringify(multi)).not.toContain("AggregateOffer");
   });
 });
 

@@ -158,8 +158,6 @@ export function offersJsonLd(
       },
     }));
     if (!offers.length) return [];
-    const amounts = offers.map((o) => Number(o.price));
-    const currencies = [...new Set(offers.map((o) => o.priceCurrency))];
     const n = p.session_credits;
     const product: WithContext<Product> = {
       "@context": "https://schema.org",
@@ -169,20 +167,12 @@ export function offersJsonLd(
       description: `${n} live 60-minute 1:1 online yoga session${n === 1 ? "" : "s"} with a yoga and naturopathy doctor in India. One-time pack, no subscription, and the session${n === 1 ? " does" : "s do"} not expire.`,
       url,
       brand: ORG_REF,
-      offers:
-        offers.length === 1
-          ? offers[0]
-          : {
-              "@type": "AggregateOffer",
-              offerCount: offers.length,
-              lowPrice: Math.min(...amounts).toFixed(2),
-              highPrice: Math.max(...amounts).toFixed(2),
-              // AggregateOffer takes a single currency; when more than one is
-              // priced we omit it rather than mislabel, and each child Offer
-              // carries its own.
-              ...(currencies.length === 1 ? { priceCurrency: currencies[0] } : {}),
-              offers,
-            },
+      // A plain list of Offers, one per currency, never an AggregateOffer.
+      // AggregateOffer needs a single priceCurrency (Google marks the Product
+      // invalid without one), and a lowPrice/highPrice taken across
+      // currencies (GBP 48 to INR 5840) is not a price range at all. Each
+      // Offer below carries its own price and currency.
+      offers: offers.length === 1 ? offers[0] : offers,
     };
     return [product];
   });
