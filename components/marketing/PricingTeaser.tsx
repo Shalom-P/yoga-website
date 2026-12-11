@@ -53,6 +53,8 @@ type PricingTeaserProps = {
   plans: PlanWithFeatures[];
   /** Landing needs the section header; /pricing has its own PageHeader above. */
   showHeader?: boolean;
+  /** Paint the section as a pale eucalyptus band (the home page). */
+  band?: boolean;
   /**
    * Replaces the default header. The dashboard passes a quieter one after a
    * booking, where the marketing-sized heading would out-shout the confirmation.
@@ -60,7 +62,7 @@ type PricingTeaserProps = {
   header?: React.ReactNode;
 };
 
-export function PricingTeaser({ plans, showHeader = true, header }: PricingTeaserProps) {
+export function PricingTeaser({ plans, showHeader = true, header, band = false }: PricingTeaserProps) {
   const router = useRouter();
   const [pending, setPending] = useState<string | null>(null);
   const [promo, setPromo] = useState("");
@@ -276,7 +278,10 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
   }
 
   return (
-    <section id="pricing" className="px-6 pb-[110px] pt-[60px]">
+    <section
+      id="pricing"
+      className={band ? "myc-sec-eucalyptus px-6 py-[110px]" : "px-6 pb-[110px] pt-[60px]"}
+    >
       <div className="mx-auto max-w-[1200px]">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -360,7 +365,7 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
               <div
                 role="radiogroup"
                 aria-label="How many months to pay for"
-                className="mx-auto mb-6 grid w-full auto-cols-fr grid-flow-col gap-1 border border-foreground/12 bg-foreground/[0.05] p-1 sm:w-fit"
+                className="mx-auto mb-6 grid w-full auto-cols-fr grid-flow-col gap-1 rounded-full border border-border bg-card p-1 sm:w-fit"
               >
                 {matrix.monthOptions.map((m) => {
                   const active = m === selected.months;
@@ -373,7 +378,7 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
                       aria-checked={active}
                       onClick={() => switchMonths(m)}
                       className={cn(
-                        "flex flex-col items-center justify-center gap-1 px-3 py-2.5 text-sm font-medium transition-colors sm:flex-row sm:gap-2 sm:px-4",
+                        "flex flex-col items-center justify-center gap-1 rounded-full px-3 py-2.5 text-sm font-medium transition-colors sm:flex-row sm:gap-2 sm:px-4",
                         active
                           ? "bg-accent text-accent-foreground"
                           : "text-muted-foreground hover:text-foreground",
@@ -383,7 +388,7 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
                       {saving !== null && (
                         <span
                           className={cn(
-                            "px-1.5 py-0.5 text-[11px] font-semibold",
+                            "rounded-full px-1.5 py-0.5 text-[11px] font-semibold",
                             active ? "bg-accent-foreground/15" : "bg-accent/15 text-accent",
                           )}
                         >
@@ -409,7 +414,7 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
                 </button>
                 <h3
                   aria-live="polite"
-                  className="min-w-[11ch] font-[family-name:var(--font-cormorant)] text-[clamp(1.6rem,5.4vw,2.1rem)] font-semibold leading-[1.1]"
+                  className="min-w-[11ch] font-[family-name:var(--font-heading)] text-[clamp(1.6rem,5.4vw,2.1rem)] font-semibold leading-[1.1]"
                 >
                   {selected.perMonth} Private Sessions
                 </h3>
@@ -428,7 +433,7 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
               <div className="mt-7 flex flex-wrap items-baseline justify-center gap-x-2.5 gap-y-1">
                 <div
                   className={cn(
-                    "font-[family-name:var(--font-cormorant)] text-[64px] font-medium leading-none tracking-[-0.02em]",
+                    "font-[family-name:var(--font-heading)] text-[64px] font-medium leading-none tracking-[-0.02em]",
                     selectedDiscount && "text-accent",
                   )}
                 >
@@ -548,14 +553,14 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
                   </Badge>
                 )}
                 <div>
-                  <h3 className="font-[family-name:var(--font-cormorant)] text-[26px] font-semibold leading-[1.1]">{p.name}</h3>
+                  <h3 className="font-[family-name:var(--font-heading)] text-[26px] font-semibold leading-[1.1]">{p.name}</h3>
                   <p className="mt-1.5 text-[14.5px] text-muted-foreground">{p.description}</p>
                 </div>
                 <div className="mt-6">
                   {discounted ? (
                     <>
                       <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                        <div className="font-[family-name:var(--font-cormorant)] text-[54px] font-medium leading-none tracking-[-0.02em] text-accent">
+                        <div className="font-[family-name:var(--font-heading)] text-[54px] font-medium leading-none tracking-[-0.02em] text-accent">
                           <span className="sr-only">New price </span>
                           {formatMoney(discounted.finalAmountCents, displayCurrency)}
                         </div>
@@ -570,7 +575,7 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
                       </div>
                     </>
                   ) : (
-                    <div className="font-[family-name:var(--font-cormorant)] text-[54px] font-medium leading-none tracking-[-0.02em]">
+                    <div className="font-[family-name:var(--font-heading)] text-[54px] font-medium leading-none tracking-[-0.02em]">
                       {formatMoney(listPrice, displayCurrency)}
                     </div>
                   )}
@@ -634,7 +639,7 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
         <p className="mx-auto mt-9 max-w-[44rem] text-center text-sm text-muted-foreground">
           Prices shown in {displayCurrency}. One-time payment, no subscription. Book from
           anywhere in the world.{" "}
-          <Link href="/faq" className="text-accent underline underline-offset-4 hover:text-[var(--accent-bright)]">
+          <Link href="/faq" className="text-accent underline underline-offset-4 hover:text-[var(--myc-accent-hover)]">
             Read the FAQ →
           </Link>
         </p>

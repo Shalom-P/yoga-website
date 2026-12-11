@@ -75,7 +75,7 @@ function Wordmark({ compact = false }: { compact?: boolean }) {
       <span className="flex min-w-0 flex-col gap-1">
         <span
           className={cn(
-            "truncate font-[family-name:var(--font-cormorant)] font-semibold leading-none",
+            "truncate font-[family-name:var(--font-heading)] font-semibold leading-none",
             compact ? "text-lg" : "text-[19px]",
           )}
         >

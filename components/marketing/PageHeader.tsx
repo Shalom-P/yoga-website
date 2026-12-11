@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 type PageHeaderProps = {
   /** Small uppercase kicker above the title (rendered with the coral dot). */
   eyebrow: string;
-  /** Main heading. Wrap part of it in <em> for the coral-italic flourish. */
+  /** Main heading. Wrap part of it in <em> for the moss accent phrase. */
   title: ReactNode;
   /** Optional supporting paragraph under the title. */
   subhead?: ReactNode;
@@ -23,7 +23,7 @@ const BG_CLASS: Record<NonNullable<PageHeaderProps["background"]>, string> = {
 /**
  * Shared marketing page header — the design's eyebrow + serif title idiom.
  * Use across every (marketing) page so the look is consistent with the home
- * page hero/section headers. Wrap accent words in <em> to get the coral italic.
+ * page hero/section headers. Wrap accent words in <em> to get the moss accent phrase.
  */
 export function PageHeader({
   eyebrow,
@@ -51,7 +51,7 @@ export function PageHeader({
         <div className="mb-[18px] text-[13px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
           {eyebrow}
         </div>
-        <h1 className="text-[clamp(2.6rem,5.5vw,4.8rem)] font-medium leading-[1.04] tracking-[-0.015em] text-balance [&_em]:italic [&_em]:text-accent">
+        <h1 className="text-[clamp(2.6rem,5.5vw,4.8rem)] font-medium leading-[1.04] tracking-[-0.015em] text-balance [&_em]:text-accent">
           {title}
         </h1>
         {subhead ? (

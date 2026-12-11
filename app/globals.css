@@ -63,6 +63,8 @@
   --font-geist-mono: var(--font-geist-mono-latin-ext), var(--font-geist-mono-latin), "Geist Mono Fallback";
   --font-cormorant: var(--font-cormorant-latin-ext), var(--font-cormorant-latin), "Cormorant Garamond Fallback";
   --font-hanken: var(--font-hanken-latin-ext), var(--font-hanken-latin), "Hanken Grotesk Fallback";
+  --font-outfit: var(--font-outfit-latin-ext), var(--font-outfit-latin);
+  --font-figtree: var(--font-figtree-latin-ext), var(--font-figtree-latin);
 }
 
 @font-face {
@@ -110,45 +112,48 @@
   size-adjust: 100.94%;
 }
 
-/* Brand palette — single source of truth: teal & coral on warm cream.
-   .myc-theme / .myc-app layer on brand fonts, radius and extra tokens only.
-   The site is intentionally light-only (see ThemeProvider forcedTheme="light"
-   in app/layout.tsx), so there is no .dark token set — a dark skin would need
-   `.dark .myc-theme` / `.dark .myc-app` overrides plus a real toggle. */
+/* Brand palette — single source of truth: "Quiet garden" (2026-12-11 redesign,
+   design canvas "Yoga site redesign"). A white page, deep forest ink, moss for
+   links and accents, and very pale leaf / sea-glass / sand / stone tints for
+   sections and cards. Contrast on #fcfcfa: foreground 13.8:1, muted-foreground
+   7.1:1, accent #2f6b4f 6.1:1 (white on accent 6.3:1), primary-foreground on
+   primary 13.8:1. --accent-bright is DECORATIVE only (dots, ornaments).
+   The old dark teal skin (.myc-dark, further down) is kept but no wrapper
+   applies it any more. */
 :root {
-  --background:               #fbf7ef;   /* warm cream paper */
-  --foreground:               #16352e;   /* deep pine text */
+  --background:               #fcfcfa;   /* paper white */
+  --foreground:               #1f2e27;   /* forest ink */
   --card:                     #ffffff;
-  --card-foreground:          #16352e;
+  --card-foreground:          #1f2e27;
   --popover:                  #ffffff;
-  --popover-foreground:       #16352e;
-  --primary:                  #0f5c4e;   /* deep teal */
-  --primary-foreground:       #fbf7ef;
-  --secondary:                #f2ecdd;   /* deeper cream */
-  --secondary-foreground:     #16352e;
-  --muted:                    #f2ecdd;
-  --muted-foreground:         #4c645b;   /* muted green-grey */
-  --accent:                   #cf3a1f;   /* deep coral — AA on cream/white (~4.9:1 vs #fff) */
+  --popover-foreground:       #1f2e27;
+  --primary:                  #1f2e27;   /* forest ink buttons */
+  --primary-foreground:       #fcfcfa;
+  --secondary:                #e8f1e2;   /* leaf */
+  --secondary-foreground:     #1f2e27;
+  --muted:                    #eff0e6;   /* stone */
+  --muted-foreground:         #4a5a51;
+  --accent:                   #2f6b4f;   /* moss */
   --accent-foreground:        #ffffff;
-  --accent-bright:            #ff6a4d;   /* bright coral — DECORATIVE + on-dark only (fails AA on light) */
+  --accent-bright:            #7fb08f;   /* soft leaf, DECORATIVE only (fails AA as text) */
   --destructive:              oklch(0.55 0.21 25);
-  --border:                   #e6dfce;   /* warm hairline */
-  --input:                    #e6dfce;
-  --ring:                     #0f5c4e;
-  --chart-1:                  oklch(0.55 0.1 150);
-  --chart-2:                  oklch(0.65 0.14 38);
-  --chart-3:                  oklch(0.5 0.08 200);
-  --chart-4:                  oklch(0.7 0.1 80);
-  --chart-5:                  oklch(0.4 0.05 280);
+  --border:                   #e2e8e1;   /* green-grey hairline */
+  --input:                    #a3b3a8;
+  --ring:                     #2f6b4f;
+  --chart-1:                  oklch(0.5 0.08 155);
+  --chart-2:                  oklch(0.7 0.07 140);
+  --chart-3:                  oklch(0.55 0.05 190);
+  --chart-4:                  oklch(0.75 0.06 85);
+  --chart-5:                  oklch(0.4 0.03 160);
   --radius:                   0.75rem;
-  --sidebar:                  #fbf7ef;
-  --sidebar-foreground:       #16352e;
-  --sidebar-primary:          #0f5c4e;
-  --sidebar-primary-foreground: #fbf7ef;
-  --sidebar-accent:           #f2ecdd;
-  --sidebar-accent-foreground: #16352e;
-  --sidebar-border:           #e6dfce;
-  --sidebar-ring:             #0f5c4e;
+  --sidebar:                  #fcfcfa;
+  --sidebar-foreground:       #1f2e27;
+  --sidebar-primary:          #1f2e27;
+  --sidebar-primary-foreground: #fcfcfa;
+  --sidebar-accent:           #e8f1e2;
+  --sidebar-accent-foreground: #1f2e27;
+  --sidebar-border:           #e2e8e1;
+  --sidebar-ring:             #2f6b4f;
 }
 
 @layer base {
@@ -247,40 +252,55 @@ html.lenis body {
      Brand fonts — remap heading/sans so both <h1>–<h4> and
      font-[family-name:var(--font-heading)] utilities pick up the
      brand serif/grotesk. */
-  --font-heading: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-hanken), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-outfit), system-ui, sans-serif;
+  --font-sans: var(--font-figtree), system-ui, -apple-system, sans-serif;
 
   /* extra design tokens (no semantic equivalent) */
-  --myc-ink-2: #4c645b;
-  --myc-ink-3: #8a9a90;
-  --myc-line: #e6dfce;
-  --myc-primary-hover: #0b463b;
-  --myc-accent-hover: #b83218;  /* light-palette counterpart of the dark token */
+  --myc-ink-2: #4a5a51;
+  --myc-ink-3: #5b6a61;
+  --myc-line: #e2e8e1;
+  --myc-primary-hover: #2c4238;
+  --myc-accent-hover: #24533d;
 
-  /* status pills (dense tables in dashboard + admin) — light palette */
-  --myc-pill-green-bg: rgba(47, 143, 111, 0.14);
-  --myc-pill-green-fg: #2f8f6f;
-  --myc-pill-teal-bg:  rgba(15, 92, 78, 0.12);
-  --myc-pill-teal-fg:  #0f5c4e;
-  --myc-pill-amber-bg: #fbe3d5;
-  --myc-pill-amber-fg: #9a5630;
-  --myc-pill-free-bg:  #f6eccb;
-  --myc-pill-free-fg:  #7a6320;
-  --myc-pill-gray-bg:  #f2ecdd;
-  --myc-pill-gray-fg:  #4c645b;
-  --myc-accent-soft: #fbd9c9;   /* peach tint */
-  --myc-bg-2: #f2ecdd;
-  --myc-mint: #dceae0;
-  --myc-peach: #fbe3d5;
-  --myc-butter: #f6eccb;
-  --myc-sky: #dee8ea;
-  --myc-shadow-soft: 0 24px 60px -32px rgba(22, 53, 46, 0.28);
-  --myc-shadow-card: 0 2px 0 rgba(22, 53, 46, 0.02),
-    0 14px 40px -28px rgba(22, 53, 46, 0.2);
+  /* status pills (dense tables in dashboard + admin). Foregrounds >= 4.5:1 on their bg */
+  --myc-pill-green-bg: rgba(47, 107, 79, 0.12);
+  --myc-pill-green-fg: #2a6147;
+  --myc-pill-teal-bg:  rgba(31, 46, 39, 0.08);
+  --myc-pill-teal-fg:  #1f2e27;
+  --myc-pill-amber-bg: #f6ecd9;
+  --myc-pill-amber-fg: #7d5216;
+  --myc-pill-free-bg:  #eff0e6;
+  --myc-pill-free-fg:  #5c5a1c;
+  --myc-pill-gray-bg:  #eff0e6;
+  --myc-pill-gray-fg:  #4a5a51;
+  --myc-accent-soft: #e8f1e2;   /* leaf */
+  --myc-bg-2: #eff0e6;          /* stone */
+  --myc-mint: #e8f1e2;          /* leaf */
+  --myc-peach: #f4efe4;         /* sand */
+  --myc-butter: #eff0e6;        /* stone */
+  --myc-sky: #e7f1ee;           /* sea glass */
+  --myc-eucalyptus: #e4eee7;
+  --myc-shadow-soft: 0 24px 60px -32px rgba(31, 46, 39, 0.18);
+  --myc-shadow-card: 0 2px 0 rgba(31, 46, 39, 0.02),
+    0 14px 40px -28px rgba(31, 46, 39, 0.14);
+
+  /* hero atmosphere + video grade, light garden versions of the old dark tokens */
+  --myc-hero-1: #e7f1ee;        /* sea glass */
+  --myc-hero-2: #eef4ee;
+  --myc-glow-1: rgba(127, 176, 143, 0.22);
+  --myc-glow-2: rgba(127, 176, 143, 0.18);
+  --myc-glow-3: rgba(231, 241, 238, 0.7);
+  --myc-glow-white: rgba(255, 255, 255, 0.55);
+  --myc-card-1: #e8f1e2;
+  --myc-card-2: #fcfcfa;
+  --myc-vid-tint: #e7f1ee;
+  --myc-vid-blend: soft-light;
+  --myc-vid-op: 0.12;
+  --myc-vid-filter: saturate(0.9) brightness(1.03);
 
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-hanken), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-figtree), system-ui, -apple-system, sans-serif;
   /* Cormorant Garamond ships oldstyle (text) figures by default, so "1:1" — the
      core brand phrase, set in the display serif across the hero, stats, marquee
      and CTAs — renders as short, dotless glyphs that read like "ı:ı". Force
@@ -293,24 +313,58 @@ html.lenis body {
    surface inherits the base size/radius so dense tables, forms and
    buttons stay compact and on-density. */
 .myc-theme {
-  --radius: 1.5rem;             /* 24px */
+  /* Soft, rounded geometry for the Quiet garden look. The whole --radius-*
+     scale is restated because @theme inline computes it on :root (see the
+     .myc-sharp note below): re-pointing --radius alone never reaches
+     rounded-lg / rounded-xl and friends. */
+  --radius:                   1rem;      /* 16px */
+  --radius-sm:                0.625rem;
+  --radius-md:                0.8rem;
+  --radius-lg:                1rem;
+  --radius-xl:                1.375rem;
+  --radius-2xl:               1.75rem;
+  --radius-3xl:               2.25rem;
+  --radius-4xl:               2.5rem;
   font-size: 17px;
   line-height: 1.6;
+}
+
+/* The app shell (dashboard, admin, teacher) shares the marketing radius
+   scale, so cards, buttons and dialogs round the same way on both sides. */
+.myc-app,
+html:has(.myc-app) {
+  --radius:                   1rem;
+  --radius-sm:                0.625rem;
+  --radius-md:                0.8rem;
+  --radius-lg:                1rem;
+  --radius-xl:                1.375rem;
+  --radius-2xl:               1.75rem;
+  --radius-3xl:               2.25rem;
+  --radius-4xl:               2.5rem;
 }
 
 /* Heading weight/line-height polish (family comes from --font-heading
    remap above, so utility-class display text is covered too). */
 .myc-theme :is(h1, h2, h3, h4),
 .myc-app :is(h1, h2, h3, h4) {
-  font-weight: 500;
-  line-height: 1.14;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
 }
 
-/* Coral italic flourish used inside headings */
+/* Moss flourish used inside headings (Outfit has no italic, so colour only) */
 .myc-theme .myc-accent {
   color: var(--accent);
-  font-style: italic;
+  font-style: normal;
+}
+
+/* Headings mark a phrase with <em> (PageHeader titles and the like). Outfit
+   ships no italic, so the browser would slant it synthetically: draw it as an
+   upright moss phrase instead. */
+.myc-theme :is(h1, h2, h3, h4) em,
+.myc-app :is(h1, h2, h3, h4) em {
+  font-style: normal;
+  color: var(--accent);
 }
 
 /* Eyebrow / kicker */
@@ -319,7 +373,7 @@ html.lenis body {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  font-family: var(--font-hanken), system-ui, sans-serif;
+  font-family: var(--font-figtree), system-ui, sans-serif;
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -360,6 +414,8 @@ html.lenis body {
 .myc-theme .myc-sec-mint { background: var(--myc-mint); }
 .myc-theme .myc-sec-peach { background: var(--myc-peach); }
 .myc-theme .myc-sec-cream { background: var(--myc-bg-2); }
+.myc-theme .myc-sec-sky { background: var(--myc-sky); }
+.myc-theme .myc-sec-eucalyptus { background: var(--myc-eucalyptus); }
 
 /* Marquee of class categories */
 .myc-marquee { overflow: hidden; white-space: nowrap; }
@@ -367,9 +423,9 @@ html.lenis body {
   display: inline-flex;
   gap: 2.75rem;
   padding-right: 2.75rem;
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-style: italic;
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.3rem, 2.8vw, 1.75rem);
   color: var(--foreground);
   animation: myc-scroll 42s linear infinite;
 }
@@ -426,8 +482,8 @@ html.lenis body {
   50% { transform: scale(1.045); }
 }
 @keyframes myc-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(255, 106, 77, 0.5); }
-  100% { box-shadow: 0 0 0 12px rgba(255, 106, 77, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(47, 107, 79, 0.4); }
+  100% { box-shadow: 0 0 0 12px rgba(47, 107, 79, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -672,41 +728,55 @@ html:has(.myc-dark) body {
    `border border-dashed border-border bg-foreground/3`. Same applies to
    .myc-glass-strong, .myc-glass-bar and .myc-glass-over-media below. */
 .myc-glass {
-  background: color-mix(in srgb, var(--foreground) 5%, transparent);
-  border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
-  /* No backdrop-filter here on purpose. These panels sit on the page background,
-     so there is nothing behind them worth blurring — but each instance would
-     still force its own compositing pass, and there are ~20 of them on the
-     landing page alone, repaid on every navigation. The tinted wash + hairline
-     carry the look on their own. Blur is kept only where content actually
-     passes underneath: .myc-glass-bar, -strong and -over-media. */
-  box-shadow: 0 30px 80px -50px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 color-mix(in srgb, var(--foreground) 10%, transparent);
+  /* Light surface: a near-white card on the white page, a green-grey hairline
+     and a soft forest-tinted shadow. (Under the old dark skin this was a faint
+     ink wash; on a light page that read as dull grey.) No backdrop-filter here
+     on purpose: these panels sit on the page background, so there is nothing
+     behind them worth blurring, and ~20 of them on the landing page would each
+     force a compositing pass. Blur is kept only where content actually passes
+     underneath: .myc-glass-bar, -strong and -over-media. */
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(31, 46, 39, 0.04),
+    0 18px 40px -28px rgba(31, 46, 39, 0.16);
 }
 .myc-glass-strong {
-  background: color-mix(in srgb, var(--foreground) 7%, transparent);
-  border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent);
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  border: 1px solid var(--border);
   backdrop-filter: blur(22px) saturate(140%);
-  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 color-mix(in srgb, var(--foreground) 14%, transparent);
+  box-shadow: 0 1px 2px rgba(31, 46, 39, 0.05),
+    0 30px 70px -36px rgba(31, 46, 39, 0.22);
 }
 /* Nav bar + sticky CTA: tinted by the page background rather than the ink, so
    content scrolling underneath reads as frosted rather than washed out. */
 .myc-glass-bar {
-  background: color-mix(in srgb, var(--background) 62%, transparent);
-  border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  background: color-mix(in srgb, var(--background) 82%, transparent);
+  border: 1px solid var(--border);
   backdrop-filter: blur(20px) saturate(140%);
-  box-shadow: 0 20px 60px -30px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 color-mix(in srgb, var(--foreground) 10%, transparent);
+  box-shadow: 0 12px 40px -28px rgba(31, 46, 39, 0.18);
 }
 
-/* Frosted panel for content sitting directly over the hero footage, where the
-   lighter --glass tints cannot be relied on to hold contrast. */
+/* Glass panels follow the rounded scale. Kept in @layer components so any
+   rounded-* utility on the element (rounded-full chips, rounded-none badges)
+   still wins: the unlayered `border` shorthand above already outranks
+   utilities, radius must not join it. */
+@layer components {
+  /* App-shell buttons and nav items were written for the square skin and carry
+     no rounded-* class. A corner only shows where there is a fill or border, so
+     plain text links are unaffected; any explicit rounded-* utility still wins. */
+  .myc-app :is(a, button, [role="tab"]):not([class*="rounded"]) {
+    border-radius: var(--radius-md);
+  }
+  :is(.myc-theme, .myc-app) :is(.myc-glass, .myc-glass-strong, .myc-glass-bar, .myc-glass-over-media) {
+    border-radius: var(--radius-xl);
+  }
+}
+
 .myc-glass-over-media {
   background: color-mix(in srgb, var(--background) 88%, transparent);
   border: 1px solid color-mix(in srgb, var(--foreground) 18%, transparent);
   backdrop-filter: blur(22px) saturate(140%);
-  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.7),
+  box-shadow: 0 40px 90px -40px rgba(31, 46, 39, 0.25),
     inset 0 1px 0 color-mix(in srgb, var(--foreground) 14%, transparent);
 }
 
@@ -714,12 +784,12 @@ html:has(.myc-dark) body {
 /* The hero video plate is full-bleed below md, where a feathered left edge
    would just eat the image; the inline mask is cancelled at that width. */
 @media (max-width: 767px) {
-  .myc-dark .myc-hero-plate {
+  .myc-hero-plate {
     mask-image: none !important;
     -webkit-mask-image: none !important;
   }
 }
-.myc-dark .myc-hero-wash {
+.myc-hero-wash {
   background: radial-gradient(
     ellipse 70% 80% at 78% 50%,
     var(--myc-hero-1) 0%,

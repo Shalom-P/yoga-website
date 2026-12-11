@@ -164,7 +164,7 @@ export default async function LandingPage() {
       />
       <PracticeSection categories={categories} />
       <TeacherGrid teachers={teachers} />
-      <PricingTeaser plans={plans} />
+      <PricingTeaser plans={plans} band />
       <TestimonialWall reviews={reviews} />
       <FAQ faqs={faqs} />
       <FinalCTA headline={finalHeadline} />

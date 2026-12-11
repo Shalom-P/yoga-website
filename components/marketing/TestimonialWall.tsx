@@ -44,14 +44,14 @@ export function TestimonialWall({ reviews }: { reviews: ReviewWithTeacher[] }) {
               <div className="text-sm tracking-[2px] text-accent" aria-hidden="true">
                 {"★".repeat(Math.max(1, Math.min(5, r.rating)))}
               </div>
-              <blockquote className="font-[family-name:var(--font-cormorant)] text-2xl leading-[1.3] text-foreground text-pretty">
+              <blockquote className="font-[family-name:var(--font-heading)] text-2xl leading-[1.3] text-foreground text-pretty">
                 <span className="text-accent">“</span>
                 {r.body}
                 <span className="text-accent">”</span>
               </blockquote>
               <figcaption className="mt-auto flex items-center gap-3">
                 <div
-                  className="flex size-[42px] shrink-0 items-center justify-center bg-gradient-to-br from-accent to-[#0f5c4e] text-[13px] font-semibold text-foreground"
+                  className="flex size-[42px] shrink-0 items-center justify-center bg-gradient-to-br from-[var(--myc-mint)] to-[var(--myc-sky)] text-[13px] font-semibold text-foreground"
                   aria-hidden="true"
                 >
                   {(r.display_name_override ?? "")

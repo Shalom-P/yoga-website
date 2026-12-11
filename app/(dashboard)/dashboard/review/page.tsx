@@ -52,7 +52,7 @@ export default async function ReviewPage({
         <span className="myc-dot" />
         Your review
       </div>
-      <h1 className="mt-2.5 font-[family-name:var(--font-cormorant)] text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-[1.05] tracking-[-0.015em]">
+      <h1 className="mt-2.5 font-[family-name:var(--font-heading)] text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-[1.05] tracking-[-0.015em]">
         How was your session{session ? ` with ${teacherName}` : ""}?
       </h1>
       {session && (

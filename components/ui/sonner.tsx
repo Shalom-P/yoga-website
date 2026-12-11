@@ -7,13 +7,10 @@ const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
       // The Toaster is mounted in the root layout as a sibling of {children},
-      // so it sits OUTSIDE every `.myc-dark` wrapper and would otherwise read
-      // the light `:root` tokens in the inline style below. Every surface
-      // (marketing, dashboard, admin, teacher, auth, error, not-found) is dark,
-      // so carry `.myc-dark` on the toaster container itself and pin sonner's
-      // own theme to dark so `richColors` picks its dark status variants.
-      theme="dark"
-      className="toaster group myc-dark"
+      // so it reads the `:root` tokens. Since the Quiet garden redesign every
+      // surface is light, so sonner's own theme is pinned to light to match.
+      theme="light"
+      className="toaster group"
       icons={{
         success: (
           <CircleCheckIcon className="size-4" />

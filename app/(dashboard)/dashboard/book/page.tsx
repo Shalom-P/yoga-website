@@ -24,7 +24,7 @@ export default async function BookPage({
         <span className="myc-dot" />
         Book a class
       </div>
-      <h1 className="mt-2.5 font-[family-name:var(--font-cormorant)] text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-[1.05] tracking-[-0.015em]">
+      <h1 className="mt-2.5 font-[family-name:var(--font-heading)] text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-[1.05] tracking-[-0.015em]">
         Pick a teacher to start.
       </h1>
       <p className="mt-2 max-w-[40rem] text-[15px] text-muted-foreground">
@@ -64,7 +64,7 @@ export default async function BookPage({
               )}
             </div>
             <div>
-              <div className="font-[family-name:var(--font-cormorant)] text-[23px] font-semibold leading-[1.1]">
+              <div className="font-[family-name:var(--font-heading)] text-[23px] font-semibold leading-[1.1]">
                 {t.display_name}
               </div>
               <div className="mt-0.5 text-[13.5px] text-muted-foreground">{t.headline}</div>

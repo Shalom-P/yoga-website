@@ -22,9 +22,9 @@ export function PracticeSection({ categories }: { categories: ClassCategory[] })
         transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
         style={{
           background:
-            "linear-gradient(135deg, var(--myc-glow-1), color-mix(in srgb, var(--foreground) 3%, transparent))",
+            "linear-gradient(135deg, var(--myc-mint), var(--myc-sky))",
         }}
-        className="mx-auto grid max-w-[1200px] items-center gap-8 border border-foreground/12 p-10 backdrop-blur-[18px] md:grid-cols-2"
+        className="mx-auto grid max-w-[1200px] items-center gap-8 rounded-[var(--radius-3xl)] p-10 md:grid-cols-2 md:p-14"
       >
         <div>
           <div className="mb-3.5 text-[13px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
@@ -40,7 +40,7 @@ export function PracticeSection({ categories }: { categories: ClassCategory[] })
             <Link
               key={c.id}
               href={`/classes/${c.slug}`}
-              className="border border-foreground/16 bg-foreground/[0.07] px-[18px] py-2.5 text-[15px] font-medium text-foreground transition-colors duration-300 hover:bg-accent/25"
+              className="rounded-full border border-border bg-card px-[18px] py-2.5 text-[15px] font-medium text-foreground transition-colors duration-300 hover:border-accent/40 hover:bg-[var(--myc-mint)]"
             >
               {c.name}
             </Link>

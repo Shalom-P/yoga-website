@@ -118,7 +118,7 @@ export function BookingsList({
     return (
       <div className="myc-glass mt-7 p-12 text-center">
         <CalendarDays className="mx-auto mb-4 size-10 text-muted-foreground" />
-        <p className="font-[family-name:var(--font-cormorant)] text-2xl">No sessions yet.</p>
+        <p className="font-[family-name:var(--font-heading)] text-2xl">No sessions yet.</p>
         <Link
           href="/dashboard/book"
           className="mt-5 inline-flex items-center bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition-colors hover:bg-[var(--myc-accent-hover)]"

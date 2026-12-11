@@ -294,7 +294,7 @@ export function PlansAdmin({ plans }: { plans: PlanWithFeatures[] }) {
                 {!p.is_active && <Badge variant="outline">Hidden</Badge>}
               </div>
             </div>
-            <div className="mt-3 font-[family-name:var(--font-cormorant)] text-[32px] font-medium leading-none tracking-[-0.02em]">
+            <div className="mt-3 font-[family-name:var(--font-heading)] text-[32px] font-medium leading-none tracking-[-0.02em]">
               {formatMoney(priceFor(p.prices, DEFAULT_CURRENCY, p.price_base_cents), DEFAULT_CURRENCY)}
               {SUPPORTED_CURRENCIES.filter(
                 (c) => c !== DEFAULT_CURRENCY && p.prices.some((pp) => pp.currency === c),

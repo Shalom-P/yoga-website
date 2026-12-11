@@ -38,7 +38,7 @@ export function HealthDocsNudge({
           <div className="text-xs uppercase tracking-[0.2em] text-accent font-medium">
             {startIso ? "Before your class" : "Health documents"}
           </div>
-          <h2 className="mt-1 font-[family-name:var(--font-cormorant)] text-2xl font-semibold leading-[1.1]">
+          <h2 className="mt-1 font-[family-name:var(--font-heading)] text-2xl font-semibold leading-[1.1]">
             Help your teacher prepare
           </h2>
           <p className="mt-1.5 text-sm text-muted-foreground">

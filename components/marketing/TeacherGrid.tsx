@@ -50,7 +50,7 @@ export function TeacherGrid({ teachers, showHeader = true }: TeacherGridProps) {
             </div>
             <Link
               href="/teachers"
-              className="shrink-0 text-[15px] font-semibold text-accent hover:text-[var(--accent-bright)]"
+              className="shrink-0 text-[15px] font-semibold text-accent hover:text-[var(--myc-accent-hover)]"
             >
               See all teachers →
             </Link>
@@ -71,7 +71,7 @@ export function TeacherGrid({ teachers, showHeader = true }: TeacherGridProps) {
                 onClick={() =>
                   track("teacher_card_click", { teacher_id: t.id, position: "landing" })
                 }
-                className="group relative block aspect-[3/4] overflow-hidden border border-foreground/12 shadow-[0_30px_80px_-50px_rgba(0,0,0,0.55)] transition-transform duration-[600ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:scale-[1.01]"
+                className="group relative block aspect-[3/4] overflow-hidden rounded-[var(--radius-2xl)] border border-border shadow-[0_30px_70px_-45px_rgba(31,46,39,0.35)] transition-transform duration-[600ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:scale-[1.01]"
                 style={{
                   background:
                     "repeating-linear-gradient(135deg, color-mix(in srgb, var(--foreground) 4%, transparent) 0 12px, transparent 12px 24px), linear-gradient(180deg, var(--myc-card-1) 0%, var(--myc-card-2) 100%)",
@@ -100,7 +100,7 @@ export function TeacherGrid({ teachers, showHeader = true }: TeacherGridProps) {
                 )}
 
                 <span className="myc-glass-bar absolute inset-x-3 bottom-3 block px-[18px] py-4">
-                  <span className="block font-[family-name:var(--font-cormorant)] text-2xl font-semibold leading-[1.1]">
+                  <span className="block font-[family-name:var(--font-heading)] text-2xl font-semibold leading-[1.1]">
                     {t.display_name}
                   </span>
                   {t.headline && (
@@ -113,7 +113,7 @@ export function TeacherGrid({ teachers, showHeader = true }: TeacherGridProps) {
                       {t.specialties.slice(0, 3).map((tag) => (
                         <span
                           key={tag}
-                          className="border border-foreground/12 bg-foreground/[0.08] px-2.5 py-1 text-[11.5px] font-medium text-foreground/85"
+                          className="rounded-full border border-border bg-[var(--myc-mint)] px-2.5 py-1 text-[11.5px] font-medium text-foreground"
                         >
                           {tag}
                         </span>

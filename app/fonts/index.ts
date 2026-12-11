@@ -156,8 +156,68 @@ const hankenLatinExt = localFont({
   ],
 });
 
+// "Quiet garden" redesign (2026-12-11): Outfit, a rounded geometric display,
+// over Figtree, a friendly, very legible body face with a true italic,
+// replacing Cormorant/Hanken on .myc-theme / .myc-app. Both are variable files
+// fetched from Google the same way as the rest (see README.md).
+const outfitLatin = localFont({
+  src: "./outfit-latin.woff2",
+  weight: "100 900",
+  display: "swap",
+  variable: "--font-outfit-latin",
+  adjustFontFallback: false,
+});
+
+const outfitLatinExt = localFont({
+  src: "./outfit-latin-ext.woff2",
+  weight: "100 900",
+  display: "swap",
+  variable: "--font-outfit-latin-ext",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    },
+  ],
+});
+
+const figtreeLatin = localFont({
+  src: [
+    { path: "./figtree-latin.woff2", weight: "300 900", style: "normal" },
+    { path: "./figtree-italic-latin.woff2", weight: "300 900", style: "italic" },
+  ],
+  display: "swap",
+  variable: "--font-figtree-latin",
+  adjustFontFallback: false,
+});
+
+const figtreeLatinExt = localFont({
+  src: [
+    { path: "./figtree-latin-ext.woff2", weight: "300 900", style: "normal" },
+    { path: "./figtree-italic-latin-ext.woff2", weight: "300 900", style: "italic" },
+  ],
+  display: "swap",
+  variable: "--font-figtree-latin-ext",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    },
+  ],
+});
+
 // Classes for <html>: each defines one of the variables globals.css combines.
 export const fontVariables = [
+  outfitLatin,
+  outfitLatinExt,
+  figtreeLatin,
+  figtreeLatinExt,
   interLatin,
   interLatinExt,
   frauncesLatin,

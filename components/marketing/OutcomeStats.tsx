@@ -25,7 +25,7 @@ export function OutcomeStats({ rating }: { rating?: string }) {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
             >
-              <div className="font-[family-name:var(--font-cormorant)] text-[clamp(3rem,5.5vw,4.75rem)] font-medium italic leading-none text-accent">
+              <div className="font-[family-name:var(--font-heading)] text-[clamp(3rem,5.5vw,4.75rem)] font-medium leading-none text-accent">
                 {s.value}
               </div>
               <div className="mt-2 text-sm text-muted-foreground">{s.label}</div>

@@ -159,7 +159,7 @@ export default async function AdminDashboard() {
               </span>
               <stat.icon className="size-4 text-muted-foreground" />
             </div>
-            <div className="mt-3 font-[family-name:var(--font-cormorant)] text-[clamp(2rem,2.8vw,2.6rem)] italic leading-none tracking-[-0.01em] text-accent">
+            <div className="mt-3 font-[family-name:var(--font-heading)] text-[clamp(2rem,2.8vw,2.6rem)] leading-none tracking-[-0.01em] text-accent">
               {stat.value}
             </div>
             <div className="mt-2.5 text-[12.5px] text-muted-foreground">{stat.note}</div>
@@ -170,7 +170,7 @@ export default async function AdminDashboard() {
       <div className="mt-6 grid lg:grid-cols-2 gap-6">
         <div className="myc-glass p-6">
           <div className="flex items-center justify-between">
-            <h2 className="font-[family-name:var(--font-cormorant)] text-2xl font-semibold">Upcoming sessions</h2>
+            <h2 className="font-[family-name:var(--font-heading)] text-2xl font-semibold">Upcoming sessions</h2>
             <Link href="/admin/sessions" className="text-[12.5px] font-semibold text-accent hover:underline">
               View all →
             </Link>
@@ -223,7 +223,7 @@ export default async function AdminDashboard() {
         </div>
 
         <div className="myc-glass p-6">
-          <h2 className="font-[family-name:var(--font-cormorant)] text-2xl font-semibold">Recent activity</h2>
+          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-semibold">Recent activity</h2>
           {activity.length === 0 ? (
             <p className="mt-3 text-sm text-muted-foreground">
               Nothing logged yet. Webhook events and admin actions show up here.
@@ -251,7 +251,7 @@ export default async function AdminDashboard() {
 
       <div className="myc-glass mt-6 overflow-hidden">
         <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
-          <h2 className="font-[family-name:var(--font-cormorant)] text-2xl font-semibold">Recent bookings</h2>
+          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-semibold">Recent bookings</h2>
           <Button asChild size="sm" className="bg-accent text-accent-foreground hover:bg-accent/90">
             <Link href="/admin/bookings">All bookings →</Link>
           </Button>

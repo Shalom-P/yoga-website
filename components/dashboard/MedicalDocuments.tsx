@@ -235,7 +235,7 @@ export function MedicalDocuments({
       {documents.length === 0 ? (
         <div className="myc-glass mt-5 px-6 py-11 text-center">
           <FileText className="mx-auto mb-3 size-9 text-muted-foreground" />
-          <p className="font-[family-name:var(--font-cormorant)] text-2xl">No documents yet.</p>
+          <p className="font-[family-name:var(--font-heading)] text-2xl">No documents yet.</p>
           <p className="mt-1.5 text-sm text-muted-foreground">
             Upload a report above to get started.
           </p>
@@ -250,7 +250,7 @@ export function MedicalDocuments({
               <div className="flex min-w-0 gap-3.5">
                 <span
                   aria-hidden
-                  className="flex size-10 shrink-0 items-center justify-center border border-accent/30 bg-accent/12 font-[family-name:var(--font-cormorant)] text-[15px] font-semibold italic text-accent"
+                  className="flex size-10 shrink-0 items-center justify-center border border-accent/30 bg-accent/12 font-[family-name:var(--font-heading)] text-[15px] font-semibold text-accent"
                 >
                   {extToken(doc.file_name, doc.type_label)}
                 </span>
@@ -321,7 +321,7 @@ export function MedicalDocuments({
       {/* Access log */}
       {accessLog.length > 0 && (
         <section className="mt-8">
-          <h2 className="flex items-center gap-2 font-[family-name:var(--font-cormorant)] text-2xl font-semibold">
+          <h2 className="flex items-center gap-2 font-[family-name:var(--font-heading)] text-2xl font-semibold">
             <History className="size-4 text-muted-foreground" /> Access history
           </h2>
           <ul className="myc-glass mt-3 divide-y divide-border overflow-hidden text-sm">

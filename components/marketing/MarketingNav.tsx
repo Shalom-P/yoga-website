@@ -56,7 +56,7 @@ export function MarketingNav() {
       >
         <Link href="/" className="flex items-center gap-3" aria-label="My Yoga Classes home">
           <BrandMark breathe />
-          <span className="font-[family-name:var(--font-cormorant)] text-[1.55rem] font-semibold leading-none tracking-[-0.01em]">
+          <span className="font-[family-name:var(--font-heading)] text-[1.55rem] font-semibold leading-none tracking-[-0.01em]">
             My Yoga Classes
           </span>
         </Link>
