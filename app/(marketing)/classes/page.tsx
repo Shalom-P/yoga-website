@@ -9,7 +9,7 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.myyogaclasses.fit"
 
 export const revalidate = 300;
 export const metadata = {
-  title: "Online 1:1 Yoga Classes by Condition",
+  title: "Online Yoga Classes",
   description:
     "Diabetes, blood pressure, PCOS, pregnancy, back pain, stress, seniors, kids and more: find the live 1:1 yoga that fits what your body is working on.",
   alternates: { canonical: "/classes" },
