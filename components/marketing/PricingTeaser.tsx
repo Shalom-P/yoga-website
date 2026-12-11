@@ -408,7 +408,7 @@ export function PricingTeaser({ plans, showHeader = true, header, band = false }
                   aria-label="Fewer sessions a month"
                   disabled={stepIndex <= 0}
                   onClick={() => stepSessions(-1)}
-                  className="flex size-10 shrink-0 items-center justify-center border border-foreground/18 bg-foreground/[0.07] text-foreground transition-colors hover:bg-foreground/12 disabled:cursor-not-allowed disabled:opacity-35"
+                  className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-[var(--myc-mint)] text-foreground transition-colors hover:bg-[var(--myc-sky)] disabled:cursor-not-allowed disabled:opacity-35"
                 >
                   <Minus className="size-4" />
                 </button>
@@ -423,7 +423,7 @@ export function PricingTeaser({ plans, showHeader = true, header, band = false }
                   aria-label="More sessions a month"
                   disabled={stepIndex === -1 || stepIndex >= stepOptions.length - 1}
                   onClick={() => stepSessions(1)}
-                  className="flex size-10 shrink-0 items-center justify-center border border-foreground/18 bg-foreground/[0.07] text-foreground transition-colors hover:bg-foreground/12 disabled:cursor-not-allowed disabled:opacity-35"
+                  className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-[var(--myc-mint)] text-foreground transition-colors hover:bg-[var(--myc-sky)] disabled:cursor-not-allowed disabled:opacity-35"
                 >
                   <Plus className="size-4" />
                 </button>
