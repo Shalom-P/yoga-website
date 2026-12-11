@@ -100,7 +100,7 @@ export function TeacherGrid({ teachers, showHeader = true }: TeacherGridProps) {
                 )}
 
                 <span className="myc-glass-bar absolute inset-x-3 bottom-3 block px-[18px] py-4">
-                  <span className="block font-[family-name:var(--font-cormorant)] text-2xl font-semibold leading-[1.1]">
+                  <span className="block font-[family-name:var(--font-heading)] text-2xl font-semibold leading-[1.1]">
                     {t.display_name}
                   </span>
                   {t.headline && (

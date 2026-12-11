@@ -109,12 +109,12 @@ export const YOGA_POSES: readonly Pose[] = [
 ];
 
 export const YOGA_TINTS: readonly { bg: string; stroke: string }[] = [
-  { bg: "#dceae0", stroke: "#0f5c4e" }, // mint · teal
-  { bg: "#f6eccb", stroke: "#0f5c4e" }, // butter · teal
-  { bg: "#dee8ea", stroke: "#0f5c4e" }, // sky · teal
-  { bg: "#fbe3d5", stroke: "#cf3a1f" }, // peach · coral
-  { bg: "#f2ecdd", stroke: "#cf3a1f" }, // sand · coral
-  { bg: "#f2ecdd", stroke: "#0f5c4e" }, // sand · teal
+  { bg: "#e8f1e2", stroke: "#2f6b4f" }, // leaf · moss
+  { bg: "#eff0e6", stroke: "#2f6b4f" }, // stone · moss
+  { bg: "#e7f1ee", stroke: "#2f6b4f" }, // sea glass · moss
+  { bg: "#f4efe4", stroke: "#1f2e27" }, // sand · forest
+  { bg: "#e4eee7", stroke: "#1f2e27" }, // eucalyptus · forest
+  { bg: "#eff0e6", stroke: "#1f2e27" }, // stone · forest
 ];
 
 /** FNV-1a 32-bit — small, stable, well-spread across short seeds. */

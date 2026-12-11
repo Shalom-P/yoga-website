@@ -73,7 +73,7 @@ export default async function DashboardHome() {
           <span className="myc-dot" />
           Welcome back
         </div>
-        <h1 className="mt-2.5 font-[family-name:var(--font-cormorant)] text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-[1.05] tracking-[-0.015em]">
+        <h1 className="mt-2.5 font-[family-name:var(--font-heading)] text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-[1.05] tracking-[-0.015em]">
           Hello, {firstName}.
         </h1>
         <p className="mt-2 text-[14.5px] text-muted-foreground">
@@ -116,7 +116,7 @@ function Stat({ label, value }: { label: string; value: number }) {
   return (
     <div className="myc-glass px-[18px] py-4">
       <div className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">{label}</div>
-      <div className="mt-1.5 font-[family-name:var(--font-cormorant)] text-[40px] italic leading-none text-accent">
+      <div className="mt-1.5 font-[family-name:var(--font-heading)] text-[40px] leading-none text-accent">
         {value}
       </div>
     </div>
@@ -161,7 +161,7 @@ function NextClassCard({
           </div>
           {session ? (
             <>
-              <h2 className="mt-3 font-[family-name:var(--font-cormorant)] text-[clamp(1.8rem,3vw,2.4rem)] font-semibold leading-[1.1]">
+              <h2 className="mt-3 font-[family-name:var(--font-heading)] text-[clamp(1.8rem,3vw,2.4rem)] font-semibold leading-[1.1]">
                 {session.class_category?.name ?? "Yoga session"} with{" "}
                 {session.teacher?.display_name ?? "your teacher"}
               </h2>
@@ -178,7 +178,7 @@ function NextClassCard({
             </>
           ) : (
             <>
-              <h2 className="mt-3 font-[family-name:var(--font-cormorant)] text-[clamp(1.8rem,3vw,2.4rem)] font-semibold leading-[1.1]">
+              <h2 className="mt-3 font-[family-name:var(--font-heading)] text-[clamp(1.8rem,3vw,2.4rem)] font-semibold leading-[1.1]">
                 Nothing booked yet.
               </h2>
               <p className="mt-2 text-[17px] text-foreground/75">
@@ -279,10 +279,10 @@ function QuickAction({
       href={href}
       className="myc-glass flex flex-col gap-2.5 p-[26px] transition-transform duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1"
     >
-      <span className="font-[family-name:var(--font-cormorant)] text-[34px] italic leading-none text-accent">
+      <span className="font-[family-name:var(--font-heading)] text-[34px] leading-none text-accent">
         {index}
       </span>
-      <span className="font-[family-name:var(--font-cormorant)] text-2xl font-semibold leading-[1.1]">
+      <span className="font-[family-name:var(--font-heading)] text-2xl font-semibold leading-[1.1]">
         {title}
       </span>
       <span className="text-sm text-muted-foreground">{body}</span>

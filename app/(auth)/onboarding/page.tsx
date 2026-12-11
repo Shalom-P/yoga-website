@@ -51,7 +51,7 @@ export default async function OnboardingPage({
           <span className="myc-dot" aria-hidden="true" />
           Step 1 of 2
         </div>
-        <h1 className="text-4xl md:text-5xl font-[family-name:var(--font-cormorant)] tracking-tight">
+        <h1 className="text-4xl md:text-5xl font-[family-name:var(--font-heading)] tracking-tight">
           Let&apos;s find your <span className="text-accent italic">perfect teacher.</span>
         </h1>
         <p className="mt-3 text-muted-foreground">

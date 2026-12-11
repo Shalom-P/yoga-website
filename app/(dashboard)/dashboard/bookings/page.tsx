@@ -73,7 +73,7 @@ export default async function BookingsPage({
       </div>
       <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-[family-name:var(--font-cormorant)] text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-[1.05] tracking-[-0.015em]">
+          <h1 className="font-[family-name:var(--font-heading)] text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-[1.05] tracking-[-0.015em]">
             Your <span className="italic text-accent">sessions.</span>
           </h1>
           <p className="mt-1.5 text-sm text-muted-foreground">

@@ -43,7 +43,7 @@ export default async function DocumentsPage() {
         Health documents
       </div>
       <div className="mt-2">
-        <h1 className="font-[family-name:var(--font-cormorant)] text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-[1.05] tracking-[-0.015em]">
+        <h1 className="font-[family-name:var(--font-heading)] text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-[1.05] tracking-[-0.015em]">
           Your private <span className="italic text-accent">records.</span>
         </h1>
         <p className="mt-2 max-w-[40rem] text-[14.5px] text-pretty text-muted-foreground">

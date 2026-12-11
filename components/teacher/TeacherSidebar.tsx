@@ -27,7 +27,7 @@ function BrandHeader({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <Link href="/teacher" onClick={onNavigate} className="flex items-center gap-2.5">
       <BrandMark className="size-9 [&_svg]:size-5" />
-      <span className="font-[family-name:var(--font-cormorant)] text-lg font-semibold leading-tight">
+      <span className="font-[family-name:var(--font-heading)] text-lg font-semibold leading-tight">
         <span className="block">My Yoga Classes</span>
         <span className="mt-1 block text-[11px] font-medium uppercase leading-none tracking-[0.14em] text-muted-foreground">
           Teacher
@@ -140,7 +140,7 @@ export function TeacherSidebar({
 
         <Link href="/teacher" className="flex items-center gap-2 min-w-0">
           <BrandMark className="size-8 [&_svg]:size-4" />
-          <span className="truncate font-[family-name:var(--font-cormorant)] text-base font-semibold leading-none">
+          <span className="truncate font-[family-name:var(--font-heading)] text-base font-semibold leading-none">
             My Yoga Classes
           </span>
         </Link>

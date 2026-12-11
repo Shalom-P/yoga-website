@@ -47,7 +47,7 @@ export function DeleteAccountSection() {
 
   return (
     <section className="mt-7 border border-destructive/35 bg-destructive/6 px-7 py-6">
-      <h2 className="flex items-center gap-2 font-[family-name:var(--font-cormorant)] text-2xl font-semibold">
+      <h2 className="flex items-center gap-2 font-[family-name:var(--font-heading)] text-2xl font-semibold">
         <AlertTriangle className="size-5 text-destructive" />
         Delete account
       </h2>

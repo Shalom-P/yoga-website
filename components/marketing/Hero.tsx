@@ -202,7 +202,7 @@ export function Hero({ headline, subhead, trustRating, trustCount, priceFrom }: 
             <div className="mb-2.5 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
               Session times
             </div>
-            <div className="font-[family-name:var(--font-cormorant)] text-[26px] font-semibold leading-tight">
+            <div className="font-[family-name:var(--font-heading)] text-[26px] font-semibold leading-tight">
               Early morning to late evening
             </div>
             <div className="mt-1.5 text-sm text-muted-foreground">

@@ -83,7 +83,7 @@ export function ConditionLanding({
       <section className="px-7 pt-32 pb-16">
         <div className="mx-auto max-w-3xl text-center">
           <SectionEyebrow centered>{d.eyebrow}</SectionEyebrow>
-          <h1 className="text-[clamp(2.75rem,6vw,4.5rem)] leading-[1.08] tracking-tight text-balance [&_em]:text-accent [&_em]:italic">
+          <h1 className="text-[clamp(2.75rem,6vw,4.5rem)] leading-[1.08] tracking-tight text-balance [&_em]:text-accent">
             {d.h1Before}
             <em>{d.h1Em}</em>
             {d.h1After}

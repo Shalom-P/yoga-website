@@ -183,7 +183,7 @@ export async function startRazorpayCheckout(args: StartCheckoutArgs): Promise<vo
     name: args.name ?? "MYYOGACLASSES",
     description: args.description ?? "Session pack",
     prefill: args.prefill,
-    theme: { color: args.themeColor ?? "#0f5c4e" },
+    theme: { color: args.themeColor ?? "#1f2e27" },
     handler: async (response) => {
       // 4. Verify signature + capture server-side before trusting success.
       try {

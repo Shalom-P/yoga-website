@@ -44,7 +44,7 @@ export function BookedConfirmation({
         <span className="myc-dot" />
         Booking confirmed
       </div>
-      <h1 className="mt-2.5 font-[family-name:var(--font-cormorant)] text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-[1.05] tracking-[-0.015em]">
+      <h1 className="mt-2.5 font-[family-name:var(--font-heading)] text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-[1.05] tracking-[-0.015em]">
         Your 1:1 is <span className="italic text-accent">booked.</span>
       </h1>
       <p className="mt-2 max-w-[40rem] text-[15px] text-muted-foreground">
@@ -56,7 +56,7 @@ export function BookedConfirmation({
           <div className="flex items-start gap-4">
             <CalendarCheck aria-hidden className="mt-1 size-6 shrink-0 text-accent" />
             <div>
-              <div className="font-[family-name:var(--font-cormorant)] text-[26px] font-semibold leading-[1.1]">
+              <div className="font-[family-name:var(--font-heading)] text-[26px] font-semibold leading-[1.1]">
                 <LocalTime iso={session.startAt} pattern="EEEE d MMMM" fallbackTz={timezone} />,{" "}
                 <LocalTime iso={session.startAt} pattern="h:mm a" fallbackTz={timezone} />
               </div>

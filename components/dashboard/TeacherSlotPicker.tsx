@@ -239,7 +239,7 @@ export function TeacherSlotPicker({
             <div className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
               Selected
             </div>
-            <div className="mt-0.5 font-[family-name:var(--font-cormorant)] text-[22px] font-semibold">
+            <div className="mt-0.5 font-[family-name:var(--font-heading)] text-[22px] font-semibold">
               {formatInTz(selected.at, customerTz, "EEE d MMM")},{" "}
               {formatInTz(selected.at, customerTz, "h:mm a")} with {teacherFirstName}
             </div>

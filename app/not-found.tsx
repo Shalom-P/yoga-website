@@ -6,14 +6,14 @@ export const metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
-    <div className="myc-theme myc-dark min-h-dvh flex flex-col items-center justify-center px-6 py-16 text-center">
+    <div className="myc-theme min-h-dvh flex flex-col items-center justify-center px-6 py-16 text-center">
       <BrandMark className="size-12 [&_svg]:size-6" />
       <p className="myc-eyebrow mt-8 justify-center">
         <span className="myc-dot" aria-hidden="true" />
         404
       </p>
-      <h1 className="mt-3 text-4xl md:text-5xl font-[family-name:var(--font-cormorant)] tracking-tight">
-        This page has <span className="text-accent italic">wandered off the mat.</span>
+      <h1 className="mt-3 text-4xl md:text-5xl font-[family-name:var(--font-heading)] tracking-tight">
+        This page has <span className="text-accent">wandered off the mat.</span>
       </h1>
       <p className="mt-4 max-w-md text-muted-foreground">
         The page you&apos;re looking for doesn&apos;t exist or has moved.

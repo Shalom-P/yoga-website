@@ -106,7 +106,7 @@ export default async function PlanPage({
             <span className="myc-dot" />
             Your sessions
           </div>
-          <h1 className="mt-2.5 font-[family-name:var(--font-cormorant)] text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-[1.05] tracking-[-0.015em]">
+          <h1 className="mt-2.5 font-[family-name:var(--font-heading)] text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-[1.05] tracking-[-0.015em]">
             {balance > 0
               ? `${balance} prepaid 1:1 session${balance === 1 ? "" : "s"} ready.`
               : "You're out of sessions."}
@@ -142,12 +142,12 @@ export default async function PlanPage({
           <div className="flex items-center gap-[18px]">
             <span
               aria-hidden
-              className="font-[family-name:var(--font-cormorant)] text-[56px] italic leading-none text-accent"
+              className="font-[family-name:var(--font-heading)] text-[56px] leading-none text-accent"
             >
               {balance}
             </span>
             <div>
-              <div className="font-[family-name:var(--font-cormorant)] text-2xl font-semibold leading-[1.1]">
+              <div className="font-[family-name:var(--font-heading)] text-2xl font-semibold leading-[1.1]">
                 {balance} session{balance === 1 ? "" : "s"} left
               </div>
               <div className="mt-0.5 text-sm text-muted-foreground">
@@ -176,7 +176,7 @@ export default async function PlanPage({
                 <div className="mb-3 text-[13px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                   Keep practising
                 </div>
-                <h2 className="font-[family-name:var(--font-cormorant)] text-[clamp(1.7rem,2.6vw,2.1rem)] font-medium leading-[1.1]">
+                <h2 className="font-[family-name:var(--font-heading)] text-[clamp(1.7rem,2.6vw,2.1rem)] font-medium leading-[1.1]">
                   {balance > 0 ? "Top up anytime." : "Ready for your next 1:1?"}
                 </h2>
                 <p className="mx-auto mt-2 max-w-[32rem] text-[15px] text-muted-foreground">

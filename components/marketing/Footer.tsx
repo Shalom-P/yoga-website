@@ -21,7 +21,7 @@ export function Footer() {
         <div>
           <Link href="/" className="mb-4 flex items-center gap-3">
             <BrandMark />
-            <span className="font-[family-name:var(--font-cormorant)] text-[1.55rem] font-semibold leading-none">
+            <span className="font-[family-name:var(--font-heading)] text-[1.55rem] font-semibold leading-none">
               My Yoga Classes
             </span>
           </Link>

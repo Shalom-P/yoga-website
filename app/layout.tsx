@@ -9,14 +9,14 @@ import { INSTAGRAM_URL, ORG_ID } from "@/lib/seo/structuredData";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
-// Every surface wears the dark .myc-dark skin ((marketing), (auth), (dashboard),
-// admin, (teacher), error.tsx, not-found.tsx), so the browser-chrome tint is
-// its --background and is set once here for all of them. A single value, not a
-// light/dark media pair: the page is dark under either OS setting. No route
+// Every surface wears the light "Quiet garden" palette from :root in
+// globals.css, so the browser-chrome tint is its --background and is set once
+// here for all of them. A single value, not a light/dark media pair: the page
+// is light under either OS setting. No route
 // group overrides it. global-error.tsx replaces this layout and loses this
 // export, so it carries its own <meta name="theme-color">; keep the two equal.
 export const viewport: Viewport = {
-  themeColor: "#0a2b26",
+  themeColor: "#fcfcfa",
 };
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.myyogaclasses.fit";
@@ -108,8 +108,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
-        {/* next-themes does not choose the look: every surface is dark through
-            the `.myc-dark` class in globals.css, not through a theme.
+        {/* next-themes does not choose the look: every surface takes the light
+            :root palette in globals.css (the old `.myc-dark` class is unused).
             forcedTheme="light" stops next-themes putting `.dark` on <html> under
             OS dark mode, which would switch on shadcn's dormant `dark:` utilities
             (`@custom-variant dark` is bound to `.dark`) on top of the skin.

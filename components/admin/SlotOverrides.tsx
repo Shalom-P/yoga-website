@@ -136,7 +136,7 @@ export function SlotOverrides({ teacherId, teacherTimezone, initial }: Props) {
     <div className="mt-10">
       <div className="flex items-center justify-between mb-3">
         <div>
-          <h2 className="font-[family-name:var(--font-cormorant)] text-2xl font-semibold">
+          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-semibold">
             Date overrides
           </h2>
           <p className="text-xs text-muted-foreground mt-0.5">

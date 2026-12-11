@@ -35,6 +35,10 @@ two-loaders-per-family setup; `app/globals.css` joins each pair into the
 | `cormorant-garamond-italic-latin-ext.woff2` | Cormorant Garamond | italic | latin-ext | https://fonts.gstatic.com/s/cormorantgaramond/v21/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtGmSqn7B6DxjY.woff2 |
 | `hanken-grotesk-latin.woff2` | Hanken Grotesk | normal | latin | https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59CxCis4.woff2 |
 | `hanken-grotesk-latin-ext.woff2` | Hanken Grotesk | normal | latin-ext | https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpT59CxCis4UvI.woff2 |
+| `outfit-latin.woff2` | Outfit | normal | latin | https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtqUYLknw.woff2 |
+| `outfit-latin-ext.woff2` | Outfit | normal | latin-ext | https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJuktqUYLkn8BJ.woff2 |
+| `dm-sans-latin.woff2` | DM Sans | normal | latin | https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZOIHTWEBlw.woff2 |
+| `dm-sans-latin-ext.woff2` | DM Sans | normal | latin-ext | https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZ2IHTWEBlwu8Q.woff2 |
 
 ## Updating
 
@@ -48,6 +52,8 @@ URLs and replace the files, keeping the names:
 - `https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap`
 - `https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap`
 - `https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap`
+- `https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap` (Outfit and DM Sans fetched 2026-12-11 for the Quiet garden redesign)
+- `https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000&display=swap`
 
 If Google's latin or latin-ext `unicode-range` has changed, update `index.ts` to
 match. The size-adjusted fallback faces in `app/globals.css` carry the metrics
@@ -61,5 +67,5 @@ axes used here. That is why the files come straight from Google.
 
 ## License
 
-All five families are under the SIL Open Font License 1.1. The copyright
+All seven families are under the SIL Open Font License 1.1. The copyright
 notices and license text are in `OFL.txt`.

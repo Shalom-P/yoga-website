@@ -35,7 +35,7 @@ export function AdminPageHeader({
           <span className={cn("myc-dot", pulse && "myc-pulse-dot")} />
           {eyebrow}
         </div>
-        <h1 className="mt-2.5 font-[family-name:var(--font-cormorant)] text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-[1.05] tracking-[-0.015em]">
+        <h1 className="mt-2.5 font-[family-name:var(--font-heading)] text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-[1.05] tracking-[-0.015em]">
           {title}
         </h1>
         {sub && <p className="mt-2 max-w-[46rem] text-sm text-muted-foreground">{sub}</p>}

@@ -78,7 +78,7 @@ export default async function TeacherBookingPage({
         <span className="myc-dot" />
         Book a class
       </div>
-      <h1 className="mt-2.5 font-[family-name:var(--font-cormorant)] text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-[1.05] tracking-[-0.015em]">
+      <h1 className="mt-2.5 font-[family-name:var(--font-heading)] text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-[1.05] tracking-[-0.015em]">
         {teacher.display_name}
       </h1>
       <p className="mt-2 text-base text-foreground/70">{teacher.headline}</p>

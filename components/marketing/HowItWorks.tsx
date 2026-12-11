@@ -69,7 +69,7 @@ export function HowItWorks() {
               }}
               className="myc-glass flex min-h-[280px] flex-col gap-3.5 p-8 transition-[transform,background] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:bg-foreground/[0.08]"
             >
-              <div className="font-[family-name:var(--font-cormorant)] text-[56px] font-medium italic leading-none text-accent">
+              <div className="font-[family-name:var(--font-heading)] text-[56px] font-medium leading-none text-accent">
                 {n}
               </div>
               <h3 className="mt-1.5 text-[28px] font-semibold leading-[1.15]">{title}</h3>

@@ -409,7 +409,7 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
                 </button>
                 <h3
                   aria-live="polite"
-                  className="min-w-[11ch] font-[family-name:var(--font-cormorant)] text-[clamp(1.6rem,5.4vw,2.1rem)] font-semibold leading-[1.1]"
+                  className="min-w-[11ch] font-[family-name:var(--font-heading)] text-[clamp(1.6rem,5.4vw,2.1rem)] font-semibold leading-[1.1]"
                 >
                   {selected.perMonth} Private Sessions
                 </h3>
@@ -428,7 +428,7 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
               <div className="mt-7 flex flex-wrap items-baseline justify-center gap-x-2.5 gap-y-1">
                 <div
                   className={cn(
-                    "font-[family-name:var(--font-cormorant)] text-[64px] font-medium leading-none tracking-[-0.02em]",
+                    "font-[family-name:var(--font-heading)] text-[64px] font-medium leading-none tracking-[-0.02em]",
                     selectedDiscount && "text-accent",
                   )}
                 >
@@ -548,14 +548,14 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
                   </Badge>
                 )}
                 <div>
-                  <h3 className="font-[family-name:var(--font-cormorant)] text-[26px] font-semibold leading-[1.1]">{p.name}</h3>
+                  <h3 className="font-[family-name:var(--font-heading)] text-[26px] font-semibold leading-[1.1]">{p.name}</h3>
                   <p className="mt-1.5 text-[14.5px] text-muted-foreground">{p.description}</p>
                 </div>
                 <div className="mt-6">
                   {discounted ? (
                     <>
                       <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                        <div className="font-[family-name:var(--font-cormorant)] text-[54px] font-medium leading-none tracking-[-0.02em] text-accent">
+                        <div className="font-[family-name:var(--font-heading)] text-[54px] font-medium leading-none tracking-[-0.02em] text-accent">
                           <span className="sr-only">New price </span>
                           {formatMoney(discounted.finalAmountCents, displayCurrency)}
                         </div>
@@ -570,7 +570,7 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
                       </div>
                     </>
                   ) : (
-                    <div className="font-[family-name:var(--font-cormorant)] text-[54px] font-medium leading-none tracking-[-0.02em]">
+                    <div className="font-[family-name:var(--font-heading)] text-[54px] font-medium leading-none tracking-[-0.02em]">
                       {formatMoney(listPrice, displayCurrency)}
                     </div>
                   )}

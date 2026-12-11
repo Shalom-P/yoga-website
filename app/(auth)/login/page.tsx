@@ -21,7 +21,7 @@ export default function LoginPage() {
       <header className="px-6 py-5">
         <Link href="/" className="flex items-center gap-2.5 text-sm">
           <BrandMark className="size-9 [&_svg]:size-5" />
-          <span className="font-[family-name:var(--font-cormorant)] text-xl font-semibold">
+          <span className="font-[family-name:var(--font-heading)] text-xl font-semibold">
             My Yoga Classes
           </span>
         </Link>
@@ -32,8 +32,8 @@ export default function LoginPage() {
             <span className="myc-dot" aria-hidden="true" />
             Live 1:1 yoga · In your local time
           </div>
-          <h1 className="text-4xl font-[family-name:var(--font-cormorant)] tracking-tight text-center">
-            Continue with <span className="text-accent italic">My Yoga Classes</span>
+          <h1 className="text-4xl font-[family-name:var(--font-heading)] tracking-tight text-center">
+            Continue with <span className="text-accent">My Yoga Classes</span>
           </h1>
           <p className="mt-2 text-center text-muted-foreground">
             Your next 1:1 session is one click away.
