@@ -279,6 +279,7 @@ html.lenis body {
   --myc-peach: #f4efe4;         /* sand */
   --myc-butter: #eff0e6;        /* stone */
   --myc-sky: #e7f1ee;           /* sea glass */
+  --myc-eucalyptus: #e4eee7;
   --myc-shadow-soft: 0 24px 60px -32px rgba(31, 46, 39, 0.18);
   --myc-shadow-card: 0 2px 0 rgba(31, 46, 39, 0.02),
     0 14px 40px -28px rgba(31, 46, 39, 0.14);
@@ -294,7 +295,7 @@ html.lenis body {
   --myc-card-2: #fcfcfa;
   --myc-vid-tint: #e7f1ee;
   --myc-vid-blend: soft-light;
-  --myc-vid-op: 0.35;
+  --myc-vid-op: 0.12;
   --myc-vid-filter: saturate(0.9) brightness(1.03);
 
   background: var(--background);
@@ -312,7 +313,18 @@ html.lenis body {
    surface inherits the base size/radius so dense tables, forms and
    buttons stay compact and on-density. */
 .myc-theme {
-  --radius: 1.5rem;             /* 24px */
+  /* Soft, rounded geometry for the Quiet garden look. The whole --radius-*
+     scale is restated because @theme inline computes it on :root (see the
+     .myc-sharp note below): re-pointing --radius alone never reaches
+     rounded-lg / rounded-xl and friends. */
+  --radius:                   1rem;      /* 16px */
+  --radius-sm:                0.625rem;
+  --radius-md:                0.8rem;
+  --radius-lg:                1rem;
+  --radius-xl:                1.375rem;
+  --radius-2xl:               1.75rem;
+  --radius-3xl:               2.25rem;
+  --radius-4xl:               2.5rem;
   font-size: 17px;
   line-height: 1.6;
 }
@@ -388,6 +400,8 @@ html.lenis body {
 .myc-theme .myc-sec-mint { background: var(--myc-mint); }
 .myc-theme .myc-sec-peach { background: var(--myc-peach); }
 .myc-theme .myc-sec-cream { background: var(--myc-bg-2); }
+.myc-theme .myc-sec-sky { background: var(--myc-sky); }
+.myc-theme .myc-sec-eucalyptus { background: var(--myc-eucalyptus); }
 
 /* Marquee of class categories */
 .myc-marquee { overflow: hidden; white-space: nowrap; }
@@ -700,36 +714,44 @@ html:has(.myc-dark) body {
    `border border-dashed border-border bg-foreground/3`. Same applies to
    .myc-glass-strong, .myc-glass-bar and .myc-glass-over-media below. */
 .myc-glass {
-  background: color-mix(in srgb, var(--foreground) 5%, transparent);
-  border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
-  /* No backdrop-filter here on purpose. These panels sit on the page background,
-     so there is nothing behind them worth blurring — but each instance would
-     still force its own compositing pass, and there are ~20 of them on the
-     landing page alone, repaid on every navigation. The tinted wash + hairline
-     carry the look on their own. Blur is kept only where content actually
-     passes underneath: .myc-glass-bar, -strong and -over-media. */
-  box-shadow: 0 30px 80px -50px rgba(31, 46, 39, 0.2),
-    inset 0 1px 0 color-mix(in srgb, var(--foreground) 10%, transparent);
+  /* Light surface: a near-white card on the white page, a green-grey hairline
+     and a soft forest-tinted shadow. (Under the old dark skin this was a faint
+     ink wash; on a light page that read as dull grey.) No backdrop-filter here
+     on purpose: these panels sit on the page background, so there is nothing
+     behind them worth blurring, and ~20 of them on the landing page would each
+     force a compositing pass. Blur is kept only where content actually passes
+     underneath: .myc-glass-bar, -strong and -over-media. */
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(31, 46, 39, 0.04),
+    0 18px 40px -28px rgba(31, 46, 39, 0.16);
 }
 .myc-glass-strong {
-  background: color-mix(in srgb, var(--foreground) 7%, transparent);
-  border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent);
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  border: 1px solid var(--border);
   backdrop-filter: blur(22px) saturate(140%);
-  box-shadow: 0 40px 90px -40px rgba(31, 46, 39, 0.22),
-    inset 0 1px 0 color-mix(in srgb, var(--foreground) 14%, transparent);
+  box-shadow: 0 1px 2px rgba(31, 46, 39, 0.05),
+    0 30px 70px -36px rgba(31, 46, 39, 0.22);
 }
 /* Nav bar + sticky CTA: tinted by the page background rather than the ink, so
    content scrolling underneath reads as frosted rather than washed out. */
 .myc-glass-bar {
-  background: color-mix(in srgb, var(--background) 62%, transparent);
-  border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  background: color-mix(in srgb, var(--background) 82%, transparent);
+  border: 1px solid var(--border);
   backdrop-filter: blur(20px) saturate(140%);
-  box-shadow: 0 20px 60px -30px rgba(31, 46, 39, 0.18),
-    inset 0 1px 0 color-mix(in srgb, var(--foreground) 10%, transparent);
+  box-shadow: 0 12px 40px -28px rgba(31, 46, 39, 0.18);
 }
 
-/* Frosted panel for content sitting directly over the hero footage, where the
-   lighter --glass tints cannot be relied on to hold contrast. */
+/* Glass panels follow the rounded scale. Kept in @layer components so any
+   rounded-* utility on the element (rounded-full chips, rounded-none badges)
+   still wins: the unlayered `border` shorthand above already outranks
+   utilities, radius must not join it. */
+@layer components {
+  .myc-theme :is(.myc-glass, .myc-glass-strong, .myc-glass-bar, .myc-glass-over-media) {
+    border-radius: var(--radius-xl);
+  }
+}
+
 .myc-glass-over-media {
   background: color-mix(in srgb, var(--background) 88%, transparent);
   border: 1px solid color-mix(in srgb, var(--foreground) 18%, transparent);

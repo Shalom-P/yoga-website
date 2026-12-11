@@ -76,7 +76,7 @@ export function HowItWorks() {
               <p className="text-[15.5px] text-muted-foreground text-pretty">{body}</p>
               <Link
                 href={href}
-                className="mt-auto self-start text-sm font-semibold text-accent hover:text-[var(--accent-bright)]"
+                className="mt-auto self-start text-sm font-semibold text-accent hover:text-[var(--myc-accent-hover)]"
               >
                 {cta}
               </Link>

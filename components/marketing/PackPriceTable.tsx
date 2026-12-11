@@ -130,7 +130,7 @@ export function PackPriceTable({
             Wondering how this compares?{" "}
             <Link
               href="/guides/what-private-online-yoga-costs"
-              className="text-accent underline underline-offset-4 hover:text-[var(--accent-bright)]"
+              className="text-accent underline underline-offset-4 hover:text-[var(--myc-accent-hover)]"
             >
               Read what private online yoga costs
             </Link>

@@ -218,7 +218,7 @@ export function Hero({ headline, subhead, trustRating, trustCount, priceFrom }: 
               </span>
               <Link
                 href="/login?next=/dashboard/book"
-                className="text-[13px] font-semibold text-accent hover:text-[var(--accent-bright)]"
+                className="text-[13px] font-semibold text-accent hover:text-[var(--myc-accent-hover)]"
               >
                 Book →
               </Link>

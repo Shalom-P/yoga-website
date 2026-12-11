@@ -53,6 +53,8 @@ type PricingTeaserProps = {
   plans: PlanWithFeatures[];
   /** Landing needs the section header; /pricing has its own PageHeader above. */
   showHeader?: boolean;
+  /** Paint the section as a pale eucalyptus band (the home page). */
+  band?: boolean;
   /**
    * Replaces the default header. The dashboard passes a quieter one after a
    * booking, where the marketing-sized heading would out-shout the confirmation.
@@ -60,7 +62,7 @@ type PricingTeaserProps = {
   header?: React.ReactNode;
 };
 
-export function PricingTeaser({ plans, showHeader = true, header }: PricingTeaserProps) {
+export function PricingTeaser({ plans, showHeader = true, header, band = false }: PricingTeaserProps) {
   const router = useRouter();
   const [pending, setPending] = useState<string | null>(null);
   const [promo, setPromo] = useState("");
@@ -276,7 +278,10 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
   }
 
   return (
-    <section id="pricing" className="px-6 pb-[110px] pt-[60px]">
+    <section
+      id="pricing"
+      className={band ? "myc-sec-eucalyptus px-6 py-[110px]" : "px-6 pb-[110px] pt-[60px]"}
+    >
       <div className="mx-auto max-w-[1200px]">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -360,7 +365,7 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
               <div
                 role="radiogroup"
                 aria-label="How many months to pay for"
-                className="mx-auto mb-6 grid w-full auto-cols-fr grid-flow-col gap-1 border border-foreground/12 bg-foreground/[0.05] p-1 sm:w-fit"
+                className="mx-auto mb-6 grid w-full auto-cols-fr grid-flow-col gap-1 rounded-full border border-border bg-card p-1 sm:w-fit"
               >
                 {matrix.monthOptions.map((m) => {
                   const active = m === selected.months;
@@ -373,7 +378,7 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
                       aria-checked={active}
                       onClick={() => switchMonths(m)}
                       className={cn(
-                        "flex flex-col items-center justify-center gap-1 px-3 py-2.5 text-sm font-medium transition-colors sm:flex-row sm:gap-2 sm:px-4",
+                        "flex flex-col items-center justify-center gap-1 rounded-full px-3 py-2.5 text-sm font-medium transition-colors sm:flex-row sm:gap-2 sm:px-4",
                         active
                           ? "bg-accent text-accent-foreground"
                           : "text-muted-foreground hover:text-foreground",
@@ -383,7 +388,7 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
                       {saving !== null && (
                         <span
                           className={cn(
-                            "px-1.5 py-0.5 text-[11px] font-semibold",
+                            "rounded-full px-1.5 py-0.5 text-[11px] font-semibold",
                             active ? "bg-accent-foreground/15" : "bg-accent/15 text-accent",
                           )}
                         >
@@ -634,7 +639,7 @@ export function PricingTeaser({ plans, showHeader = true, header }: PricingTease
         <p className="mx-auto mt-9 max-w-[44rem] text-center text-sm text-muted-foreground">
           Prices shown in {displayCurrency}. One-time payment, no subscription. Book from
           anywhere in the world.{" "}
-          <Link href="/faq" className="text-accent underline underline-offset-4 hover:text-[var(--accent-bright)]">
+          <Link href="/faq" className="text-accent underline underline-offset-4 hover:text-[var(--myc-accent-hover)]">
             Read the FAQ →
           </Link>
         </p>
