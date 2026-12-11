@@ -156,9 +156,10 @@ const hankenLatinExt = localFont({
   ],
 });
 
-// "Quiet garden" redesign (2026-12-11): rounded geometric display + clear
-// humanist body, replacing Cormorant/Hanken on .myc-theme / .myc-app. Both are
-// variable files fetched from Google the same way as the rest (see README.md).
+// "Quiet garden" redesign (2026-12-11): Outfit, a rounded geometric display,
+// over Figtree, a friendly, very legible body face with a true italic,
+// replacing Cormorant/Hanken on .myc-theme / .myc-app. Both are variable files
+// fetched from Google the same way as the rest (see README.md).
 const outfitLatin = localFont({
   src: "./outfit-latin.woff2",
   weight: "100 900",
@@ -183,19 +184,23 @@ const outfitLatinExt = localFont({
   ],
 });
 
-const dmSansLatin = localFont({
-  src: "./dm-sans-latin.woff2",
-  weight: "100 1000",
+const figtreeLatin = localFont({
+  src: [
+    { path: "./figtree-latin.woff2", weight: "300 900", style: "normal" },
+    { path: "./figtree-italic-latin.woff2", weight: "300 900", style: "italic" },
+  ],
   display: "swap",
-  variable: "--font-dm-sans-latin",
+  variable: "--font-figtree-latin",
   adjustFontFallback: false,
 });
 
-const dmSansLatinExt = localFont({
-  src: "./dm-sans-latin-ext.woff2",
-  weight: "100 1000",
+const figtreeLatinExt = localFont({
+  src: [
+    { path: "./figtree-latin-ext.woff2", weight: "300 900", style: "normal" },
+    { path: "./figtree-italic-latin-ext.woff2", weight: "300 900", style: "italic" },
+  ],
   display: "swap",
-  variable: "--font-dm-sans-latin-ext",
+  variable: "--font-figtree-latin-ext",
   preload: false,
   adjustFontFallback: false,
   declarations: [
@@ -211,8 +216,8 @@ const dmSansLatinExt = localFont({
 export const fontVariables = [
   outfitLatin,
   outfitLatinExt,
-  dmSansLatin,
-  dmSansLatinExt,
+  figtreeLatin,
+  figtreeLatinExt,
   interLatin,
   interLatinExt,
   frauncesLatin,

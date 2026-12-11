@@ -37,8 +37,10 @@ two-loaders-per-family setup; `app/globals.css` joins each pair into the
 | `hanken-grotesk-latin-ext.woff2` | Hanken Grotesk | normal | latin-ext | https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpT59CxCis4UvI.woff2 |
 | `outfit-latin.woff2` | Outfit | normal | latin | https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtqUYLknw.woff2 |
 | `outfit-latin-ext.woff2` | Outfit | normal | latin-ext | https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJuktqUYLkn8BJ.woff2 |
-| `dm-sans-latin.woff2` | DM Sans | normal | latin | https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZOIHTWEBlw.woff2 |
-| `dm-sans-latin-ext.woff2` | DM Sans | normal | latin-ext | https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZ2IHTWEBlwu8Q.woff2 |
+| `figtree-latin.woff2` | Figtree | normal | latin | https://fonts.gstatic.com/s/figtree/v9/_Xms-HUzqDCFdgfMm4S9DaRvzig.woff2 |
+| `figtree-latin-ext.woff2` | Figtree | normal | latin-ext | https://fonts.gstatic.com/s/figtree/v9/_Xms-HUzqDCFdgfMm4q9DaRvziissg.woff2 |
+| `figtree-italic-latin.woff2` | Figtree | italic | latin | https://fonts.gstatic.com/s/figtree/v9/_Xmu-HUzqDCFdgfMm4GND65o7Cqcsw.woff2 |
+| `figtree-italic-latin-ext.woff2` | Figtree | italic | latin-ext | https://fonts.gstatic.com/s/figtree/v9/_Xmu-HUzqDCFdgfMm4GNAa5o7Cqcs8-2.woff2 |
 
 ## Updating
 
@@ -52,8 +54,8 @@ URLs and replace the files, keeping the names:
 - `https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap`
 - `https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap`
 - `https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap`
-- `https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap` (Outfit and DM Sans fetched 2026-12-11 for the Quiet garden redesign)
-- `https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000&display=swap`
+- `https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap` (Outfit and Figtree fetched 2026-12-11 for the Quiet garden redesign)
+- `https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap`
 
 If Google's latin or latin-ext `unicode-range` has changed, update `index.ts` to
 match. The size-adjusted fallback faces in `app/globals.css` carry the metrics
