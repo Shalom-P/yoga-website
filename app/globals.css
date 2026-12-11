@@ -329,6 +329,20 @@ html.lenis body {
   line-height: 1.6;
 }
 
+/* The app shell (dashboard, admin, teacher) shares the marketing radius
+   scale, so cards, buttons and dialogs round the same way on both sides. */
+.myc-app,
+html:has(.myc-app) {
+  --radius:                   1rem;
+  --radius-sm:                0.625rem;
+  --radius-md:                0.8rem;
+  --radius-lg:                1rem;
+  --radius-xl:                1.375rem;
+  --radius-2xl:               1.75rem;
+  --radius-3xl:               2.25rem;
+  --radius-4xl:               2.5rem;
+}
+
 /* Heading weight/line-height polish (family comes from --font-heading
    remap above, so utility-class display text is covered too). */
 .myc-theme :is(h1, h2, h3, h4),
@@ -747,7 +761,13 @@ html:has(.myc-dark) body {
    still wins: the unlayered `border` shorthand above already outranks
    utilities, radius must not join it. */
 @layer components {
-  .myc-theme :is(.myc-glass, .myc-glass-strong, .myc-glass-bar, .myc-glass-over-media) {
+  /* App-shell buttons and nav items were written for the square skin and carry
+     no rounded-* class. A corner only shows where there is a fill or border, so
+     plain text links are unaffected; any explicit rounded-* utility still wins. */
+  .myc-app :is(a, button, [role="tab"]):not([class*="rounded"]) {
+    border-radius: var(--radius-md);
+  }
+  :is(.myc-theme, .myc-app) :is(.myc-glass, .myc-glass-strong, .myc-glass-bar, .myc-glass-over-media) {
     border-radius: var(--radius-xl);
   }
 }

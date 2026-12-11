@@ -28,7 +28,7 @@ type Props = {
 
 function Chip({ children }: { children: React.ReactNode }) {
   return (
-    <span className="border border-border bg-foreground/6 px-2.5 py-1.5">{children}</span>
+    <span className="rounded-full border border-border bg-[var(--myc-mint)] px-3 py-1.5 text-foreground/80">{children}</span>
   );
 }
 
